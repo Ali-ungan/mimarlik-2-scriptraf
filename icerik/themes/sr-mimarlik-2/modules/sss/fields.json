@@ -1,0 +1,44 @@
+{
+  "name": "sss",
+  "label": "Sık sorulanlar",
+  "category": "Hizmetler",
+  "description": "Açılıp kapanan soru-cevap satırları.",
+  "fields": [
+    {
+      "name": "baslik",
+      "label": "Başlık",
+      "type": "text"
+    },
+    {
+      "name": "sorular",
+      "label": "Sorular",
+      "type": "repeater",
+      "button": "Soru ekle",
+      "collapsed": "soru",
+      "fields": [
+        {
+          "name": "soru",
+          "label": "Soru",
+          "type": "text"
+        },
+        {
+          "name": "cevap",
+          "label": "Cevap",
+          "type": "textarea",
+          "rows": 3
+        }
+      ]
+    },
+    {
+      "name": "zemin",
+      "label": "Zemin",
+      "type": "choice",
+      "choices": {
+        "koyu": "Koyu taş",
+        "acik": "Açık mermer"
+      },
+      "default": "acik",
+      "instructions": "Açık mermer bölüm yuvarlak köşeli açık bir odadır; art arda iki açık bölüm tek oda olur."
+    }
+  ]
+}

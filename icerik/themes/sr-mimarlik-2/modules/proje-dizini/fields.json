@@ -1,0 +1,48 @@
+{
+  "name": "proje-dizini",
+  "label": "Proje dizini",
+  "category": "Projeler",
+  "description": "Bütün projeler sabit sütunlu bir liste olarak: ad, tür, konum, yıl. Masaüstünde fareyle üstüne gelince projenin fotoğrafı görünür.",
+  "fields": [
+    {
+      "name": "baslik",
+      "label": "Başlık",
+      "type": "text",
+      "placeholder": "Bütün işler"
+    },
+    {
+      "name": "adet",
+      "label": "En fazla",
+      "type": "number",
+      "min": 3,
+      "max": 30,
+      "default": 8,
+      "suffix": "proje",
+      "width": 30
+    },
+    {
+      "name": "buton_metni",
+      "label": "Bağlantı metni",
+      "type": "text",
+      "width": 30,
+      "placeholder": "Tüm projeler"
+    },
+    {
+      "name": "buton_url",
+      "label": "Bağlantı",
+      "type": "url",
+      "width": 40
+    },
+    {
+      "name": "zemin",
+      "label": "Zemin",
+      "type": "choice",
+      "choices": {
+        "koyu": "Koyu taş",
+        "acik": "Açık mermer"
+      },
+      "default": "koyu",
+      "instructions": "Açık mermer bölüm yuvarlak köşeli açık bir odadır; art arda iki açık bölüm tek oda olur."
+    }
+  ]
+}

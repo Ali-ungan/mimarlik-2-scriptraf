@@ -1,0 +1,41 @@
+{
+  "name": "cagri",
+  "label": "Görüşme çağrısı",
+  "category": "Genel",
+  "description": "Fotoğraf üstünde büyük cümle ve görüşme düğmesi. Bağlantı #gorusme ise görüşme penceresi açılır.",
+  "fields": [
+    {
+      "name": "baslik",
+      "label": "Başlık",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "metin",
+      "label": "Kısa metin",
+      "type": "textarea",
+      "rows": 2
+    },
+    {
+      "name": "gorsel",
+      "label": "Fotoğraf ya da video",
+      "type": "image",
+      "width": 34,
+      "mime": "jpg,jpeg,png,webp,mp4,webm"
+    },
+    {
+      "name": "buton_metni",
+      "label": "Düğme",
+      "type": "text",
+      "width": 33,
+      "placeholder": "Görüşme iste"
+    },
+    {
+      "name": "buton_url",
+      "label": "Düğme bağlantısı",
+      "type": "url",
+      "width": 33,
+      "placeholder": "#gorusme"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<form class="form-izgara">
+	<div><label class="sr-label" for="f-ad">Ad soyad</label><input class="sr-input" id="f-ad" name="ad_soyad" required autocomplete="name"></div>
+	<div><label class="sr-label" for="f-eposta">E-posta</label><input class="sr-input" id="f-eposta" type="email" name="eposta" required autocomplete="email"></div>
+	<div><label class="sr-label" for="f-telefon">Telefon</label><input class="sr-input" id="f-telefon" type="tel" name="telefon" autocomplete="tel" inputmode="tel"></div>
+	<div><label class="sr-label" for="f-konu">Konu</label><select class="sr-select" id="f-konu" name="konu">
+		<option>Yeni proje</option>
+		<option>Basın ve yayın</option>
+		<option>İş başvurusu</option>
+		<option>Diğer</option>
+	</select></div>
+	<div class="tam"><label class="sr-label" for="f-mesaj">Mesajınız</label><textarea class="sr-textarea" id="f-mesaj" name="mesaj" rows="5" required></textarea></div>
+	<label class="sr-check tam"><input type="checkbox" name="kvkk" required data-label="KVKK onayı"> Kişisel verilerimin işlenmesine ilişkin aydınlatma metnini okudum.</label>
+	<div class="tam"><button class="sr-btn sr-btn--primary" type="submit">Gönder <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M3 10h14m-5-5 5 5-5 5"/></svg></button></div>
+</form>

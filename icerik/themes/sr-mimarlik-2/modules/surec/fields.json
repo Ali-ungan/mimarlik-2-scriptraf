@@ -1,0 +1,65 @@
+{
+  "name": "surec",
+  "label": "Çalışma süreci",
+  "category": "Hakkımızda",
+  "description": "Kaydırdıkça üst üste binen adım kartları; her kartta numara, süre, metin ve fotoğraf.",
+  "fields": [
+    {
+      "name": "baslik",
+      "label": "Başlık",
+      "type": "text"
+    },
+    {
+      "name": "aciklama",
+      "label": "Kısa metin",
+      "type": "textarea",
+      "rows": 2
+    },
+    {
+      "name": "adimlar",
+      "label": "Adımlar",
+      "type": "repeater",
+      "button": "Adım ekle",
+      "max": 6,
+      "collapsed": "baslik",
+      "fields": [
+        {
+          "name": "baslik",
+          "label": "Adım",
+          "type": "text",
+          "width": 60
+        },
+        {
+          "name": "sure",
+          "label": "Süre",
+          "type": "text",
+          "width": 40,
+          "placeholder": "2–3 hafta"
+        },
+        {
+          "name": "metin",
+          "label": "Açıklama",
+          "type": "textarea",
+          "rows": 3
+        },
+        {
+          "name": "gorsel",
+          "label": "Fotoğraf",
+          "type": "image",
+          "instructions": "İsteğe bağlı; kartın sağında kemerli çerçevede durur."
+        }
+      ]
+    },
+    {
+      "name": "zemin",
+      "label": "Zemin",
+      "type": "choice",
+      "choices": {
+        "koyu": "Koyu taş",
+        "acik": "Açık mermer"
+      },
+      "default": "acik",
+      "instructions": "Açık mermer bölüm yuvarlak köşeli açık bir odadır; art arda iki açık bölüm tek oda olur."
+    }
+  ]
+}

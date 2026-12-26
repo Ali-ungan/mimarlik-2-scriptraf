@@ -1,0 +1,61 @@
+{
+  "name": "gorus",
+  "label": "İşveren görüşleri",
+  "category": "Anasayfa",
+  "description": "Büyük bir alıntı ve yanında yuvarlak fotoğraflı kişi düğmeleri; düğmeye basınca alıntı değişir.",
+  "fields": [
+    {
+      "name": "baslik",
+      "label": "Başlık",
+      "type": "text",
+      "placeholder": "İşverenlerimiz anlatıyor"
+    },
+    {
+      "name": "gorusler",
+      "label": "Görüşler",
+      "type": "repeater",
+      "button": "Görüş ekle",
+      "max": 6,
+      "collapsed": "kisi",
+      "fields": [
+        {
+          "name": "alinti",
+          "label": "Alıntı",
+          "type": "textarea",
+          "rows": 4,
+          "required": true
+        },
+        {
+          "name": "kisi",
+          "label": "Ad",
+          "type": "text",
+          "width": 50
+        },
+        {
+          "name": "unvan",
+          "label": "Proje ya da unvan",
+          "type": "text",
+          "width": 50,
+          "placeholder": "Kalkan Kemer Evi"
+        },
+        {
+          "name": "gorsel",
+          "label": "Yuvarlak fotoğraf",
+          "type": "image",
+          "instructions": "Kişinin ya da projenin fotoğrafı; daire içinde gösterilir."
+        }
+      ]
+    },
+    {
+      "name": "zemin",
+      "label": "Zemin",
+      "type": "choice",
+      "choices": {
+        "koyu": "Koyu taş",
+        "acik": "Açık mermer"
+      },
+      "default": "koyu",
+      "instructions": "Açık mermer bölüm yuvarlak köşeli açık bir odadır; art arda iki açık bölüm tek oda olur."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Yerel kurulum: veritabanı bilgisi ve gizli anahtarlar burada; depoya girmez.
+wp-config.php
+icerik/debug.log
+# Demo içeriği demo/run.php ile yeniden üretilir.
+icerik/uploads/
+icerik/upgrade/
+node_modules
+.DS_Store

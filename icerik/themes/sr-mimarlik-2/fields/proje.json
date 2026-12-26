@@ -1,0 +1,68 @@
+{
+  "name": "proje_detay",
+  "label": "Proje künyesi",
+  "location": {
+    "post_type": [
+      "proje"
+    ]
+  },
+  "position": "normal",
+  "fields": [
+    {
+      "name": "konum",
+      "label": "Konum",
+      "type": "text",
+      "width": 40,
+      "instructions": "Örnek: Bodrum, Muğla"
+    },
+    {
+      "name": "yil",
+      "label": "Yıl",
+      "type": "number",
+      "width": 20,
+      "min": 1900,
+      "max": 2100
+    },
+    {
+      "name": "alan",
+      "label": "Alan",
+      "type": "number",
+      "width": 20,
+      "min": 0,
+      "suffix": "m²"
+    },
+    {
+      "name": "durum",
+      "label": "Durum",
+      "type": "choice",
+      "width": 20,
+      "choices": {
+        "tamamlandi": "Tamamlandı",
+        "suruyor": "Sürüyor",
+        "konsept": "Konsept"
+      },
+      "default": "tamamlandi",
+      "display": "select"
+    },
+    {
+      "name": "isveren",
+      "label": "İşveren",
+      "type": "text",
+      "width": 50,
+      "instructions": "Boşsa künyede görünmez. Örnek: Özel konut"
+    },
+    {
+      "name": "kapsam",
+      "label": "Kapsam",
+      "type": "text",
+      "width": 50,
+      "instructions": "Örnek: Mimari proje, iç mimari, uygulama denetimi"
+    },
+    {
+      "name": "galeri",
+      "label": "Proje fotoğrafları",
+      "type": "gallery",
+      "instructions": "Kapak fotoğrafı Öne çıkan görsel'den gelir; buradakiler proje sayfasında sırayla görünür. Önerilen genişlik: 2048px."
+    }
+  ]
+}

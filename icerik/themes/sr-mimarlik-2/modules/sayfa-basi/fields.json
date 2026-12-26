@@ -1,0 +1,27 @@
+{
+  "name": "sayfa-basi",
+  "label": "Sayfa başı",
+  "category": "Genel",
+  "description": "İçerik yolu, sayfanın ana başlığı, kısa giriş ve isteğe bağlı geniş fotoğraf. İç sayfaların en üstünde kullanın.",
+  "fields": [
+    {
+      "name": "baslik",
+      "label": "Başlık",
+      "type": "text",
+      "instructions": "Boşsa sayfanın adı yazılır. Sayfanın ana başlığıdır (arama motorları onu okur)."
+    },
+    {
+      "name": "aciklama",
+      "label": "Giriş",
+      "type": "textarea",
+      "rows": 3
+    },
+    {
+      "name": "gorsel",
+      "label": "Geniş fotoğraf",
+      "type": "image",
+      "instructions": "Yatay, en az 2400px genişlik. Boşsa fotoğraf yok.",
+      "mime": "jpg,jpeg,png,webp,mp4,webm"
+    }
+  ]
+}

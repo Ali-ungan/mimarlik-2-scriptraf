@@ -1,0 +1,38 @@
+{
+  "name": "iletisim",
+  "label": "İletişim bilgileri ve form",
+  "category": "İletişim",
+  "description": "Solda adres, telefon, e-posta, çalışma saatleri ve harita bağlantısı (Site Ayarları › İletişim'den); sağda form.",
+  "fields": [
+    {
+      "name": "baslik",
+      "label": "Form başlığı",
+      "type": "text",
+      "width": 50,
+      "placeholder": "Bize yazın"
+    },
+    {
+      "name": "form",
+      "label": "Form",
+      "type": "number",
+      "min": 1,
+      "width": 25,
+      "instructions": "Formlar'daki numarası."
+    },
+    {
+      "name": "calisma_saatleri",
+      "label": "Çalışma saatleri",
+      "type": "textarea",
+      "rows": 2,
+      "width": 50,
+      "placeholder": "Pazartesi–Cuma, 09.00–18.00"
+    },
+    {
+      "name": "harita_url",
+      "label": "Harita bağlantısı",
+      "type": "url",
+      "width": 50,
+      "instructions": "Google Haritalar'daki paylaşım bağlantısı. Yeni sekmede açılır."
+    }
+  ]
+}

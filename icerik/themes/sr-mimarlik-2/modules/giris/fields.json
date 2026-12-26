@@ -1,0 +1,53 @@
+{
+  "name": "giris",
+  "label": "Stüdyo tanıtımı",
+  "category": "Anasayfa",
+  "description": "Büyük bir cümle, yanında fotoğraf ve kısa metin.",
+  "fields": [
+    {
+      "name": "baslik",
+      "label": "Cümle",
+      "type": "textarea",
+      "rows": 3,
+      "required": true
+    },
+    {
+      "name": "gorsel",
+      "label": "Fotoğraf ya da video",
+      "type": "image",
+      "width": 34,
+      "instructions": "Dikey, 4:5.",
+      "mime": "jpg,jpeg,png,webp,mp4,webm"
+    },
+    {
+      "name": "metin",
+      "label": "Metin",
+      "type": "wysiwyg",
+      "toolbar": "basic",
+      "width": 66
+    },
+    {
+      "name": "buton_metni",
+      "label": "Bağlantı metni",
+      "type": "text",
+      "width": 40
+    },
+    {
+      "name": "buton_url",
+      "label": "Bağlantı",
+      "type": "url",
+      "width": 60
+    },
+    {
+      "name": "zemin",
+      "label": "Zemin",
+      "type": "choice",
+      "choices": {
+        "koyu": "Koyu taş",
+        "acik": "Açık mermer"
+      },
+      "default": "koyu",
+      "instructions": "Açık mermer bölüm yuvarlak köşeli açık bir odadır; art arda iki açık bölüm tek oda olur."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "iletisim",
+  "label": "İletişim",
+  "order": 20,
+  "fields": [
+    {
+      "name": "telefon",
+      "label": "Telefon",
+      "type": "text",
+      "width": 50,
+      "instructions": "Örnek: 0212 555 01 01"
+    },
+    {
+      "name": "eposta",
+      "label": "E-posta",
+      "type": "email",
+      "width": 50
+    },
+    {
+      "name": "gorusme_formu",
+      "label": "Görüşme formu",
+      "type": "number",
+      "width": 50,
+      "min": 1,
+      "instructions": "Ana sayfadaki ve iletişim sayfasındaki görüşme formu. Formlar › Formlar listesindeki form numarasını yazın."
+    },
+    {
+      "name": "adres",
+      "label": "Adres",
+      "type": "textarea",
+      "rows": 3
+    },
+    {
+      "name": "sosyal_medya",
+      "label": "Sosyal medya",
+      "type": "repeater",
+      "button": "Hesap ekle",
+      "instructions": "Hesabın adresini yapıştırın; platform adresten tanınır (Instagram, TikTok, Pinterest, X, LinkedIn, YouTube, WhatsApp, Telegram…). Listede olmayan bir platform da eklenebilir.",
+      "fields": [
+        {
+          "name": "url",
+          "label": "Adres",
+          "type": "url",
+          "placeholder": "instagram.com/hesabiniz"
+        }
+      ]
+    }
+  ]
+}

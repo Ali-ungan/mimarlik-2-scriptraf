@@ -1,0 +1,6 @@
+# Pakete girmeyenler (build-zip.sh okur). Demo fotoğrafları Unsplash Lisanslı: canlı demoda kullanılır,
+# satılan pakette yeniden dağıtılamaz. Kurulumda demo/run.php aynı ölçüde yer tutucu görsel üretir.
+demo/media/*.jpg
+demo/media/KAYNAKLAR.md
+# Kılavuz videolarının kayıt senaryosu (geliştirme aracı).
+kilavuz/kayit/*

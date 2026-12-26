@@ -1,0 +1,39 @@
+{
+  "name": "blog-secki",
+  "label": "Son yazılar",
+  "category": "Anasayfa",
+  "description": "Blogdan en yeni üç yazı.",
+  "fields": [
+    {
+      "name": "baslik",
+      "label": "Başlık",
+      "type": "text"
+    },
+    {
+      "name": "kategori",
+      "label": "Kategori",
+      "type": "term",
+      "taxonomy": "category",
+      "width": 50,
+      "instructions": "Boşsa tüm kategoriler."
+    },
+    {
+      "name": "buton_metni",
+      "label": "Bağlantı metni",
+      "type": "text",
+      "width": 50,
+      "placeholder": "Tüm yazılar"
+    },
+    {
+      "name": "zemin",
+      "label": "Zemin",
+      "type": "choice",
+      "choices": {
+        "koyu": "Koyu taş",
+        "acik": "Açık mermer"
+      },
+      "default": "acik",
+      "instructions": "Açık mermer bölüm yuvarlak köşeli açık bir odadır; art arda iki açık bölüm tek oda olur."
+    }
+  ]
+}

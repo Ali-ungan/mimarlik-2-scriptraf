@@ -1,0 +1,57 @@
+{
+  "name": "genel",
+  "label": "Genel",
+  "order": 10,
+  "fields": [
+    {
+      "type": "tab",
+      "label": "Logolar"
+    },
+    {
+      "name": "logo",
+      "label": "Logo",
+      "type": "image",
+      "mime": "jpg,jpeg,png,webp,svg",
+      "width": 50,
+      "instructions": "Önerilen yükseklik: 64px (ekranda 32px görünür). Boşsa site adı yazılır."
+    },
+    {
+      "name": "logo_acik",
+      "label": "Koyu zemin logosu",
+      "type": "image",
+      "mime": "jpg,jpeg,png,webp,svg",
+      "width": 50,
+      "instructions": "Footer gibi koyu bölümlerde kullanılan beyaz ya da açık renkli logo. Boşsa site adı yazılır."
+    },
+    {
+      "type": "tab",
+      "label": "Metinler"
+    },
+    {
+      "name": "header_buton_metni",
+      "label": "Header düğmesi",
+      "type": "text",
+      "width": 40,
+      "instructions": "Header'ın sağındaki düğme. Örnek: Görüşme iste. Boşsa düğme görünmez."
+    },
+    {
+      "name": "header_buton_url",
+      "label": "Header düğmesi bağlantısı",
+      "type": "url",
+      "width": 60
+    },
+    {
+      "name": "footer_aciklama",
+      "label": "Footer açıklaması",
+      "type": "textarea",
+      "rows": 3,
+      "instructions": "Footer'da logonun altında görünen kısa tanıtım."
+    },
+    {
+      "name": "hata_metni",
+      "label": "404 sayfası metni",
+      "type": "text",
+      "instructions": "Boşsa: Sayfa taşınmış ya da kaldırılmış olabilir."
+    }
+  ]
+}

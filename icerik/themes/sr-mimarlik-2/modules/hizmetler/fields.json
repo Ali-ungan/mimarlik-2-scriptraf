@@ -1,0 +1,73 @@
+{
+  "name": "hizmetler",
+  "label": "Hizmet panelleri",
+  "category": "Hizmetler",
+  "description": "Fotoğraflı dikey paneller; üstüne gelinen genişler ve hizmetin detay sayfasına gider.",
+  "fields": [
+    {
+      "name": "baslik",
+      "label": "Başlık",
+      "type": "text"
+    },
+    {
+      "name": "hizmetler",
+      "label": "Hizmetler",
+      "type": "repeater",
+      "button": "Hizmet ekle",
+      "max": 5,
+      "collapsed": "baslik",
+      "fields": [
+        {
+          "name": "baslik",
+          "label": "Hizmet",
+          "type": "text",
+          "width": 50,
+          "required": true
+        },
+        {
+          "name": "sayfa",
+          "label": "Detay sayfası",
+          "type": "post",
+          "post_type": "page",
+          "width": 50,
+          "instructions": "Boşsa panel bağlantısız durur."
+        },
+        {
+          "name": "metin",
+          "label": "Kısa açıklama",
+          "type": "textarea",
+          "rows": 2
+        },
+        {
+          "name": "gorsel",
+          "label": "Fotoğraf",
+          "type": "image",
+          "instructions": "Dikey ya da kare; panelin arka planı."
+        }
+      ]
+    },
+    {
+      "name": "buton_metni",
+      "label": "Bağlantı metni",
+      "type": "text",
+      "width": 40
+    },
+    {
+      "name": "buton_url",
+      "label": "Bağlantı",
+      "type": "url",
+      "width": 60
+    },
+    {
+      "name": "zemin",
+      "label": "Zemin",
+      "type": "choice",
+      "choices": {
+        "koyu": "Koyu taş",
+        "acik": "Açık mermer"
+      },
+      "default": "acik",
+      "instructions": "Açık mermer bölüm yuvarlak köşeli açık bir odadır; art arda iki açık bölüm tek oda olur."
+    }
+  ]
+}

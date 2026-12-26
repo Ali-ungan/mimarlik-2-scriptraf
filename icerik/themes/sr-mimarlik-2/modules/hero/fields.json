@@ -1,0 +1,67 @@
+{
+  "name": "hero",
+  "label": "Kubbe (giriş)",
+  "category": "Anasayfa",
+  "description": "Üstü kubbe biçimli tek büyük fotoğraf ya da video, ana cümle ve proje türü seçimi. Sayfanın en üstünde kullanın.",
+  "fields": [
+    {
+      "name": "gorsel",
+      "label": "Fotoğraf ya da video",
+      "type": "image",
+      "required": true,
+      "width": 34,
+      "instructions": "Yatay, en az 2400px genişlik. Video da olabilir (mp4/webm, sessiz döner).",
+      "mime": "jpg,jpeg,png,webp,mp4,webm"
+    },
+    {
+      "name": "baslik",
+      "label": "Ana cümle",
+      "type": "textarea",
+      "rows": 2,
+      "required": true,
+      "instructions": "Sayfanın ana başlığı (arama motorları onu okur)."
+    },
+    {
+      "name": "metin",
+      "label": "Kısa metin",
+      "type": "textarea",
+      "rows": 2
+    },
+    {
+      "name": "buton_metni",
+      "label": "Bağlantı metni",
+      "type": "text",
+      "width": 40,
+      "placeholder": "Projeleri incele"
+    },
+    {
+      "name": "buton_url",
+      "label": "Bağlantı",
+      "type": "url",
+      "width": 60
+    },
+    {
+      "name": "soru",
+      "label": "Seçim sorusu",
+      "type": "text",
+      "placeholder": "Ne yaptırmak istiyorsunuz?",
+      "instructions": "Seçeneklerin üstünde görünür. Seçenek yoksa bu kutu hiç görünmez."
+    },
+    {
+      "name": "secenekler",
+      "label": "Seçenekler",
+      "type": "repeater",
+      "button": "Seçenek ekle",
+      "max": 6,
+      "instructions": "Her seçenek görüşme formunu açar. Formdaki \"Proje türü\" seçeneğiyle aynı yazılırsa form o seçimle açılır.",
+      "fields": [
+        {
+          "name": "metin",
+          "label": "Seçenek",
+          "type": "text",
+          "placeholder": "Konut mimarisi"
+        }
+      ]
+    }
+  ]
+}

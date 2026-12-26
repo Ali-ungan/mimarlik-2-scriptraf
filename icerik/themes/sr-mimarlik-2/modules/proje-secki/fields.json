@@ -1,0 +1,35 @@
+{
+  "name": "proje-secki",
+  "label": "Seçili projeler",
+  "category": "Anasayfa",
+  "description": "İki sütunlu, kaydırmalı proje seçkisi ve Projeler sayfasına bağlantı.",
+  "fields": [
+    {
+      "name": "baslik",
+      "label": "Başlık",
+      "type": "text"
+    },
+    {
+      "name": "projeler",
+      "label": "Projeler",
+      "type": "post",
+      "post_type": "proje",
+      "multiple": true,
+      "instructions": "Seçtiğiniz sırayla görünür. Boşsa en yeni 4 proje."
+    },
+    {
+      "name": "buton_metni",
+      "label": "Bağlantı metni",
+      "type": "text",
+      "width": 40,
+      "placeholder": "Tüm projeler"
+    },
+    {
+      "name": "buton_url",
+      "label": "Bağlantı",
+      "type": "url",
+      "width": 60,
+      "placeholder": "/projeler/"
+    }
+  ]
+}

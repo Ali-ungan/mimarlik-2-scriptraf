@@ -1,0 +1,28 @@
+{
+  "name": "yazi_diger",
+  "label": "Yazının altındaki liste",
+  "location": {
+    "post_type": [
+      "post"
+    ]
+  },
+  "position": "normal",
+  "fields": [
+    {
+      "name": "diger_baslik",
+      "label": "Başlık",
+      "type": "text",
+      "width": 40,
+      "placeholder": "Diğer yazılar"
+    },
+    {
+      "name": "diger_yazilar",
+      "label": "Gösterilecek yazılar",
+      "type": "post",
+      "post_type": "post",
+      "multiple": true,
+      "width": 60,
+      "instructions": "Seçtiğiniz sırayla görünür. Boşsa panel sırasına göre en fazla 15 yazı gelir."
+    }
+  ]
+}
