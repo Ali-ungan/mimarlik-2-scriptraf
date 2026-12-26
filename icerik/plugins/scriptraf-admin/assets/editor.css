@@ -1,0 +1,5 @@
+/* TinyMCE içerik alanı: panelle aynı yazı tipi. */
+body.mce-content-body { max-width: 72ch; padding: 8px 14px; color: #16181d; font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+body.mce-content-body table { width: 100%; border-collapse: collapse; }
+body.mce-content-body :is(td, th) { min-width: 60px; padding: 8px 12px; border: 1px solid #d0d5db; text-align: left; vertical-align: top; }
+body.mce-content-body th { background: #f6f8fa; }

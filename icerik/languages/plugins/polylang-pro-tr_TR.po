@@ -1,0 +1,1064 @@
+# Translation of WP-Syntex - Polylang Pro in Turkish
+# This file is distributed under the same license as the WP-Syntex - Polylang Pro package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-09-23 11:36:16+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: GlotPress/4.0.0-rc.1\n"
+"Language: tr\n"
+"Project-Id-Version: WP-Syntex - Polylang Pro\n"
+
+#. translators: %d is the amount of billed characters.
+#: src/modules/Machine_Translation/Clients/Deepl.php:485
+msgid "%d character billed during machine translation."
+msgid_plural "%d characters billed during machine translation."
+msgstr[0] "Makine çevirisi sırasında %d karakter faturalandırıldı."
+msgstr[1] "Makine çevirisi sırasında %d karakter faturalandırıldı."
+
+#: src/modules/Machine_Translation/Clients/Deepl.php:348
+msgid "No language pair found in glossary."
+msgstr "Sözlükte dil çifti bulunamadı."
+
+#: src/modules/locale-fallback/locale-fallback.php:59
+msgid "List of language locale fallbacks."
+msgstr "Yedek dil yerel ayarı listesi."
+
+#: src/modules/active-languages/active-languages.php:108
+msgid "Tells whether a language is active."
+msgstr "Bir dilin etkin olup olmadığını belirtir."
+
+#: dependencies/wpsyntex/updater/src/views/view-settings-licenses.php:21
+msgid "Loading licenses…"
+msgstr "Lisanslar yükleniyor…"
+
+#: dependencies/wpsyntex/updater/src/views/view-settings-licenses.php:18
+msgid "Something went wrong. Please reload the page and try again."
+msgstr "Bir şeyler ters gitti. Lütfen sayfayı yenileyerek tekrar deneyin."
+
+#: dependencies/wpsyntex/updater/src/License_UI_Trait.php:124
+msgid "This license key is not valid."
+msgstr "Bu lisans anahtarı geçerli değil."
+
+#: dependencies/wpsyntex/updater/src/License.php:434
+msgid "This license key is not valid for this product."
+msgstr "Bu lisans anahtarı bu ürün için geçerli değil."
+
+#: dependencies/wpsyntex/updater/src/License.php:342
+msgid "Enter your license key"
+msgstr "Enter your license key"
+
+#. translators: %1$s is a format, %2$s is an error message.
+#: src/services/Encoding/Json_Encoding.php:65
+msgid "Error while encoding to format \"%1$s\": %2$s."
+msgstr "\"%1$s\" biçimine kodlama sırasında hata oluştu: %2$s."
+
+#. translators: %1$s is a format, %2$s is an error message.
+#: src/services/Encoding/Json_Encoding.php:39
+msgid "Error while decoding from format \"%1$s\": %2$s."
+msgstr "\"%1$s\" biçiminden kod çözme sırasında hata: %2$s."
+
+#. translators: %s is a format.
+#: src/services/Encoding/Data_Encoding.php:202
+msgid "Unknown data encoding format \"%s\"."
+msgstr "Bilinmeyen veri kodlama biçimi \"%s\"."
+
+#: src/services/Encoding/Data_Encoding.php:76
+msgid "The given data cannot be decoded because it is not a string."
+msgstr "Verilen veriler bir dizge olmadığı için çözülemez."
+
+#. translators: %s is a format.
+#: src/services/Encoding/Base64_Encoding.php:62
+#: src/services/Encoding/Serialize_Encoding.php:51
+#: src/services/Encoding/Url_Encoding.php:49
+msgid "Error while encoding to format \"%s\"."
+msgstr "\"%s\" biçimine kodlama sırasında hata oluştu."
+
+#. translators: %s is a format.
+#: src/services/Encoding/Base64_Encoding.php:39
+msgid "Error while decoding from format \"%s\"."
+msgstr "\"%s\" biçiminden kod çözme sırasında hata oluştu."
+
+#: src/Options/Business/Media.php:60
+msgid "Enabled"
+msgstr "Etkin"
+
+#: src/Options/Business/Machine_Translation_Services.php:165
+msgid "Settings for machine translation services: DeepL's API key, formality, and glossary for now."
+msgstr "Makine çevirisi hizmetleri için ayarlar: DeepL API anahtarı, anlık resmiyeti ve sözlüğü."
+
+#: src/Options/Business/Machine_Translation_Services.php:99
+msgid "The API key is valid"
+msgstr "API anahtarı geçerlidir"
+
+#: src/Options/Business/Machine_Translation_Services.php:83
+msgid "DeepL is activated but no API key is set."
+msgstr "DeepL etkinleştirildi ancak API anahtarı ayarlanmadı."
+
+#: src/modules/sync-post/sync-post.php:128
+msgid "Sorry, you are not allowed to change the synchronization status of this item."
+msgstr "Üzgünüz, bu öğenin senkronizasyon durumunu değiştiremezsiniz."
+
+#: src/modules/sync-post/sync-post-rest.php:136
+msgid "Synchronization group"
+msgstr "Senkronizasyon grubu"
+
+#. translators: accessibility text, %s is a native language name
+#: src/modules/sync-post/sync-post-button.php:45
+msgid "You are not allowed to synchronize this post in %s"
+msgstr "Bu yazıyı %s dilinde senkronize etmenize izin verilmiyor"
+
+#. translators: %s is the name of a REST API argument.
+#: src/modules/rest/V1/Untranslated_Posts.php:261
+msgid "Missing or invalid \"%s\" argument."
+msgstr "Eksik veya geçersiz \"%s\" argümanı."
+
+#: src/modules/rest/V1/Untranslated_Posts.php:241
+msgid "Sorry, you are not allowed to edit posts in this post type."
+msgstr "Üzgünüm, bu yazı tipindeki yazıları düzenlemenize izin verilmiyor."
+
+#: src/modules/rest/V1/Untranslated_Posts.php:154
+msgid "The rendered title of the post."
+msgstr "Yazının görüntülenen başlığı."
+
+#: src/modules/rest/V1/Untranslated_Posts.php:150
+msgid "The raw title of the post."
+msgstr "Yazının ham başlığı."
+
+#: src/modules/rest/V1/Untranslated_Posts.php:143
+msgid "Unique identifier for the post."
+msgstr "Yazı için benzersiz kimlik."
+
+#: src/modules/rest/V1/Translation.php:221
+msgid "The action to perform."
+msgstr "Gerçekleştirilecek eylem."
+
+#: src/modules/rest/V1/Translation.php:215
+msgid "The language to translate the post to."
+msgstr "Yazının çevrileceği dil."
+
+#: src/modules/rest/V1/Translation.php:209
+msgid "The ID of the post to translate."
+msgstr "Çevrilecek yazının kimliği."
+
+#: src/modules/rest/V1/Translation.php:136
+msgid "Failed to duplicate the post."
+msgstr "Yazı çoğaltılamadı."
+
+#: src/modules/rest/V1/Translation.php:118
+msgid "Invalid parameter: the post is not translatable."
+msgstr "Geçersiz parametre: yazı çevrilemez."
+
+#: src/modules/rest/V1/Translation.php:110
+msgid "Invalid post ID."
+msgstr "Geçersiz yazı kimliği."
+
+#: src/modules/rest/Translated/Abstract_Object.php:107
+msgid "Translations of the item."
+msgstr "Öğenin çevirileri."
+
+#: src/modules/rest/Translatable/Abstract_object.php:196
+msgid "Language of the item"
+msgstr "Öğenin dili"
+
+#. translators: %s is a native language name.
+#: src/modules/rest/Translatable/Abstract_object.php:179
+msgid "You are not allowed to set the language of this item to %s."
+msgstr "Bu öğenin dilini %s olarak ayarlamanıza izin verilmiyor."
+
+#: src/modules/rest/Translatable/Abstract_object.php:170
+msgid "Invalid language code."
+msgstr "Geçersiz dil kodu."
+
+#. translators: Empty choice for <select> box.
+#: src/modules/Machine_Translation/Views/deepl-glossary-row.php:36
+msgid "&mdash; Select &mdash;"
+msgstr "&mdash; Seç &mdash;"
+
+#: src/modules/Machine_Translation/Views/deepl-glossary-row.php:22
+msgid "Glossary"
+msgstr "Sözlük"
+
+#. translators: %1$s is an opening link tag, %2$s is a closing link tag.
+#: src/modules/Machine_Translation/Settings/Deepl.php:397
+msgid "Select which glossary to use for the translation process. %1$sEdit your glossaries on DeepL%2$s."
+msgstr "Çeviri işlemi için kullanılacak sözlüğü seçin. %1$sDeepL'de sözlüklerinizi düzenleyin%2$s."
+
+#. translators: %1$s is an opening link tag leading to the service's "API keys"
+#. page, %2$s is a closing link tag.
+#: src/modules/Machine_Translation/Settings/Deepl.php:364
+msgid "%1$sVerify your API key in the \"API Keys & Limits\" tab%2$s."
+msgstr "%1$sAPI anahtarınızı \"API Anahtarları ve Limitleri\" sekmesinde doğrulayın%2$s."
+
+#. translators: %1$s is an opening link tag leading to account creation, %2$s
+#. is an opening link tag leading to the "API keys" page, %3$s is a closing
+#. link tag.
+#: src/modules/Machine_Translation/Settings/Deepl.php:356
+msgid "%1$sCreate your account on DeepL%3$s, then %2$sfind your API key in the \"API Keys & Limits\" tab%3$s."
+msgstr "%1$sDeepL'de hesabınızı oluşturun%3$s, ardından %2$s\"API Anahtarları ve Limitleri\" sekmesinde API anahtarınızı bulun%3$s."
+
+#: src/modules/Machine_Translation/Posts/Button_REST.php:94
+msgid "Whether the machine translation feature is enabled or not per post type for the current user."
+msgstr "Mevcut kullanıcı için makine çevirisi özelliğinin yazı türüne göre etkinleştirilip etkinleştirilmediği."
+
+#. translators: %s is a language name.
+#: src/modules/import-export/import/import-action.php:165
+msgid "Sorry, you are not allowed to import translations in %s."
+msgstr "Üzgünüm, %s dilinde çevirileri içe aktarmanıza izin verilmiyor."
+
+#. translators: %s is a language name.
+#: src/modules/import-export/export/export-strings-action.php:143
+msgid "Sorry, you are not allowed to export translations in %s."
+msgstr "Üzgünüm, %s dilinde çevirileri dışa aktarmanıza izin verilmiyor."
+
+#: src/modules/duplicate/duplicate-rest.php:69
+msgid "Whether the duplicate feature is enabled or not per post type for the current user."
+msgstr "Mevcut kullanıcı için, çoğaltma özelliğin yazı türüne göre etkin olup olmadığı."
+
+#: src/modules/duplicate/duplicate-action.php:99
+#: src/modules/Machine_Translation/Posts/Action.php:131
+msgid "Sorry, you are not allowed to read this item."
+msgstr "Üzgünüm, bu öğeyi okumanıza izin verilmiyor."
+
+#. translators: %s is a language name
+#: src/modules/Capabilities/User/Translator.php:179
+msgid "Sorry, you are not allowed to edit content in %s."
+msgstr "Üzgünüm, %s dilindeki içeriği düzenleyemezsiniz."
+
+#: src/modules/bulk-translate/bulk-translate.php:221
+msgid "Sorry, you are not allowed to read one of the selected items."
+msgstr "Üzgünüm, seçilen öğelerden birini okumanıza izin verilmiyor."
+
+#: src/integrations/ACF/Translation_Instructions.php:82
+msgid "When enabled, the translation field instructions will be displayed below the field label."
+msgstr "Etkinleştirildiğinde, çeviri alanı talimatları alan etiketinin altında görüntülenir."
+
+#: src/integrations/ACF/Translation_Instructions.php:81
+msgid "Display translation field instructions"
+msgstr "Çeviri alanı talimatlarını göster"
+
+#: src/integrations/ACF/Translation_Instructions.php:68
+msgid "No translations settings are available for field group with language location rules."
+msgstr "Dil konumu kuralları olan alan grubu için çeviri ayarları mevcut değildir."
+
+#: src/integrations/ACF/Translation_Instructions.php:67
+msgid "No translations settings"
+msgstr "Çeviri ayarları yok"
+
+#: src/integrations/ACF/Translation_Instructions.php:45
+msgid "Translations Settings"
+msgstr "Çeviri Ayarları"
+
+#: dependencies/wpsyntex/updater/src/Wizard_Licenses_Step.php:81
+msgid "Licenses"
+msgstr "Lisanslar"
+
+#: dependencies/wpsyntex/updater/src/views/view-wizard-step-licenses.php:18
+msgid "Please enter your license key:"
+msgstr "Lütfen lisans anahtarınızı girin:"
+
+#: dependencies/wpsyntex/updater/src/views/view-wizard-step-licenses.php:17
+msgid "You are using plugins which require a license key."
+msgstr "Lisans anahtarı gerektiren eklentiler kullanıyorsunuz."
+
+#: dependencies/wpsyntex/updater/src/EDD_SL_Plugin_Updater.php:346
+msgid "Update now."
+msgstr "Şimdi güncelle."
+
+#. translators: 1. and 4. are opening anchor tags 2. the new plugin version 3.
+#. and 5. are closing anchor tags.
+#: dependencies/wpsyntex/updater/src/EDD_SL_Plugin_Updater.php:335
+msgid "%1$sView version %2$s details%3$s or %4$supdate now%5$s."
+msgstr "%1$s%2$s sürümünün ayrıntılarını görüntüleyin%3$s ya da %4$sşimdi güncelleyin%5$s."
+
+#. translators: 1. opening anchor tag, do not translate 2. the new plugin
+#. version 3. closing anchor tag, do not translate.
+#: dependencies/wpsyntex/updater/src/EDD_SL_Plugin_Updater.php:326
+msgid "%1$sView version %2$s details%3$s."
+msgstr "%1$s%2$s sürümünün ayrıntılarını görüntüleyin%3$s."
+
+#: dependencies/wpsyntex/updater/src/EDD_SL_Plugin_Updater.php:321
+msgid "Contact your network administrator to install the update."
+msgstr "Güncelleştirmeyi yüklemek için ağ yöneticinize başvurun."
+
+#. translators: the plugin name.
+#: dependencies/wpsyntex/updater/src/EDD_SL_Plugin_Updater.php:315
+msgid "There is a new version of %1$s available."
+msgstr "%1$s için yeni bir sürüm var."
+
+#. translators: %1$s is a machine translation service's name, %2$s is a list of
+#. language names (and their locale).
+#: src/modules/Machine_Translation/Views/inner-notices-row.php:23
+msgid "The following languages are not available in %1$s: %2$s."
+msgstr "Aşağıdaki diller %1$s servisinde mevcut değildir: %2$s."
+
+#. translators: %s is a list of language names.
+#: src/modules/Machine_Translation/Views/deepl-formality-row.php:71
+msgid "Note: informal tone will always be used for %s languages."
+msgstr "Not: %s dilleri için her zaman resmî olmayan ton kullanılacaktır."
+
+#. translators: %s is a list of language names.
+#: src/modules/Machine_Translation/Views/deepl-formality-row.php:54
+msgid "Note: formal tone will always be used for %s languages."
+msgstr "Not: %s dilleri için her zaman resmi ton kullanılacaktır."
+
+#. translators: %s is a list of post IDs
+#: src/modules/import-export/import/import-posts.php:174
+msgid "Warning: matching sources weren't found for post IDs: %s"
+msgstr "Uyarı: Şu yazı kimlikleri için eşleşen kaynaklar bulunamadı: %s"
+
+#. translators: %d is a post ID.
+#: src/services/translation/translation-post-model.php:82
+#: src/services/translation/translation-post-model.php:113
+msgid "The post with ID %d could not be translated."
+msgstr "%d kimlikli yazı çevirilemedi."
+
+#. translators: %d is a term ID.
+#: src/services/translation/translation-term-model.php:55
+#: src/services/translation/translation-term-model.php:95
+msgid "The term with ID %d could not be translated."
+msgstr "Kimliği %d olan terim çevrilemedi."
+
+#. translators: %d is a term ID.
+#: src/services/translation/translation-term-model.php:84
+msgid "The term with ID %d could not be updated."
+msgstr "Kimliği %d olan terim güncellenemedi."
+
+#. translators: %d is a term ID.
+#: src/services/translation/translation-term-model.php:62
+msgid "The term with ID %d could not be translated as it doesn't exist."
+msgstr "Kimliği %d olan terim mevcut olmadığı için çevrilemedi."
+
+#: src/services/translation/translation-strings-model.php:86
+msgid "No strings have been translated."
+msgstr "Hiçbir dizge çevrilmemiştir."
+
+#. translators: %d is a post ID.
+#: src/services/translation/translation-post-model.php:88
+msgid "The post with ID %d could not be translated as it doesn't exist."
+msgstr "Kimliği %d olan gönderi mevcut olmadığı için çevrilemedi."
+
+#: src/modules/Machine_Translation/Views/string-form.php:41
+msgid "Translate all groups"
+msgstr "Tüm grupları çevir"
+
+#: src/modules/Machine_Translation/Strings/Metabox.php:77
+msgid "Machine translations"
+msgstr "Makine çevirileri"
+
+#: src/modules/import-export/import/import-terms.php:112
+msgid "No terms were translated. Please check that the original terms in your file match those on the site."
+msgstr "Hiçbir terim çevrilmedi. Lütfen dosyanızdaki özgün terimlerin sitedekilerle eşleşip eşleşmediğini kontrol edin."
+
+#: src/modules/import-export/import/import-strings.php:105
+msgid "No string translations updated. Please check that the original strings in your file match those on the site."
+msgstr "Dizge çevirileri güncellenmedi. Lütfen dosyanızdaki özgün dizgelerin sitedekilerle eşleşip eşleşmediğini kontrol edin."
+
+#: src/modules/import-export/import/import-posts.php:184
+msgid "No posts were translated. Please check that the original posts in your file match those on the site."
+msgstr "Hiçbir yazı çevrilmedi. Lütfen dosyanızdaki özgün yazıların sitedekilerle eşleşip eşleşmediğini kontrol edin."
+
+#: src/integrations/ACF/Labels/Field_Groups.php:373
+msgctxt "ACF field setting label"
+msgid "Instructions"
+msgstr "Talimatlar"
+
+#: src/integrations/ACF/Labels/Field_Groups.php:367
+msgctxt "ACF field setting label"
+msgid "Label"
+msgstr "Etiket"
+
+#: src/integrations/ACF/Labels/Field_Groups.php:366
+msgctxt "ACF field setting label"
+msgid "Choice"
+msgstr "Seçenek"
+
+#: src/integrations/ACF/Labels/Field_Groups.php:365
+msgctxt "ACF field setting label"
+msgid "OFF text"
+msgstr "KAPALI metni"
+
+#: src/integrations/ACF/Labels/Field_Groups.php:364
+msgctxt "ACF field setting label"
+msgid "ON text"
+msgstr "AÇIK metni"
+
+#: src/integrations/ACF/Labels/Field_Groups.php:363
+msgctxt "ACF field setting label"
+msgid "Message"
+msgstr "Mesaj"
+
+#: src/integrations/ACF/Labels/Field_Groups.php:362
+msgctxt "ACF field setting label"
+msgid "Suffix"
+msgstr "Son ek"
+
+#: src/integrations/ACF/Labels/Field_Groups.php:361
+msgctxt "ACF field setting label"
+msgid "Prefix"
+msgstr "Ön ek"
+
+#: src/integrations/ACF/Labels/Field_Groups.php:360
+msgctxt "ACF field setting label"
+msgid "Placeholder"
+msgstr "Yer Tutucu"
+
+#: src/integrations/ACF/Labels/Field_Groups.php:359
+msgctxt "ACF field setting label"
+msgid "Default value"
+msgstr "Varsayılan değer"
+
+#: src/integrations/ACF/Field_Settings.php:138
+msgid "Translate once"
+msgstr "Bir kez çevir"
+
+#: src/integrations/ACF/Translation_Instructions.php:175
+msgid "This field is ignored."
+msgstr "Bu alan yok sayıldı."
+
+#: src/integrations/ACF/Translation_Instructions.php:171
+msgid "This field is translated once."
+msgstr "Bu alan bir kez çevrildi."
+
+#: src/integrations/ACF/Translation_Instructions.php:169
+msgid "This field is translated."
+msgstr "Bu alan çevrildi."
+
+#: src/integrations/ACF/Translation_Instructions.php:165
+msgid "This field is copied once."
+msgstr "Bu alan bir kez kopyalandı."
+
+#: src/integrations/ACF/Translation_Instructions.php:156
+#: src/integrations/ACF/Translation_Instructions.php:167
+msgid "This field is synchronized."
+msgstr "Bu alan senkronize edildi."
+
+#: src/integrations/ACF/Translation_Instructions.php:160
+msgid "This field is copied."
+msgstr "Bu alan kopyalandı."
+
+#: src/Options/Business/Machine_Translation_Enabled.php:39
+msgid "Enable machine translation."
+msgstr "Makine çevirisini etkinleştirin."
+
+#: src/modules/rest/Filtered/Abstract_Object.php:64
+msgid "Limit results to a specific language. By default, results are not filtered by language."
+msgstr "Sonuçları belirli bir dille sınırlayın. Varsayılan olarak, sonuçlar dile göre filtrelenmez."
+
+#: src/modules/rest/V1/Untranslated_Posts.php:104
+msgid "Scope under which the request is made; determines fields present in response."
+msgstr "Hangi kapsam altında istek yapılacağı; cevapta bulunacak alanları belirler."
+
+#. translators: %1$s is a machine translation service's name, %2$s is a
+#. language name (and its locale).
+#: src/modules/Machine_Translation/Views/inner-notices-row.php:20
+msgid "The following language is not available in %1$s: %2$s."
+msgstr "Aşağıdaki dil %1$s servisinde mevcut değildir: %2$s."
+
+#. translators: %s is a language name.
+#: src/modules/Machine_Translation/Views/deepl-formality-row.php:68
+msgid "Note: informal tone will always be used for %s language."
+msgstr "Not: %s dili için her zaman resmî olmayan ton kullanılacaktır."
+
+#. translators: %s is a language name.
+#: src/modules/Machine_Translation/Views/deepl-formality-row.php:51
+msgid "Note: formal tone will always be used for %s language."
+msgstr "Not: %s dili için her zaman resmi ton kullanılacaktır."
+
+#: src/modules/Machine_Translation/Views/deepl-formality-row.php:41
+msgid "Sets whether the translated text should lean on formal or informal language. Automatic fallback on the default formality if not available for the targeted language."
+msgstr "Çevrilen metnin resmî dile mi yoksa resmî olmayan dile mi dayanması gerektiğini ayarlar. Hedeflenen dil için mevcut değilse varsayılan olarak resmi dil kullanılır."
+
+#: src/modules/Machine_Translation/Views/deepl-formality-row.php:27
+msgid "Prefer informal"
+msgstr "Resmî olmayanı tercih et"
+
+#: src/modules/Machine_Translation/Views/deepl-formality-row.php:26
+msgid "Prefer formal"
+msgstr "Resmî tercih et"
+
+#: src/modules/Machine_Translation/Views/deepl-formality-row.php:25
+msgctxt "Language formality"
+msgid "Default"
+msgstr "Varsayılan"
+
+#: src/modules/Machine_Translation/Views/deepl-formality-row.php:20
+msgid "Formality"
+msgstr "Resmîlik"
+
+#: src/modules/Machine_Translation/Views/characters-consumption-row.php:15
+msgid "Data used"
+msgstr "Kullanılan veriler"
+
+#. translators: %1$s is a language name, %2$s is a language locale.
+#: src/modules/Machine_Translation/Settings/Deepl.php:491
+msgctxt "Language label"
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+#: src/modules/Machine_Translation/Settings/Deepl.php:377
+msgid "API key"
+msgstr "API anahtarları"
+
+#: src/modules/Machine_Translation/Settings/Deepl.php:375
+msgid "Your API key is valid."
+msgstr "API anahtarınız geçerli."
+
+#. translators: %1$s is an opening link tag leading to the service's status
+#. page, %2$s is a closing link tag.
+#: src/modules/Machine_Translation/Settings/Deepl.php:370
+msgid "You can look at %1$sthe DeepL Pro/Free API's status%2$s."
+msgstr "%1$sDeepL Pro/Free API durumuna%2$s bakabilirsiniz."
+
+#. translators: %s is a service name.
+#: src/modules/Machine_Translation/Settings/Deepl.php:352
+msgid "Check connection to %s"
+msgstr "%s ile bağlantıyı kontrol edin"
+
+#. translators: %1$s is a formatted count number, %2$s is a formatted limit
+#. number.
+#: src/modules/Machine_Translation/Settings/Deepl.php:209
+msgid "%1$s / %2$s translated character."
+msgid_plural "%1$s / %2$s translated characters."
+msgstr[0] "%1$s / %2$s çevrilmiş karakter."
+msgstr[1] "%1$s / %2$s çevrilmiş karakter."
+
+#. translators: %s is a formatted count number.
+#: src/modules/Machine_Translation/Settings/Deepl.php:185
+msgid "%s translated character."
+msgid_plural "%s translated characters."
+msgstr[0] "%s çevrilmiş karakter."
+msgstr[1] "%s çevrilmiş karakter."
+
+#. translators: %s is an error message.
+#: src/modules/Machine_Translation/Settings/Deepl.php:170
+#: src/modules/Machine_Translation/Settings/Deepl.php:248
+msgid "Error while retrieving the data: %s."
+msgstr "Veri alınırken hata oluştu: %s."
+
+#: src/modules/Machine_Translation/Settings/Deepl.php:123
+msgid "Please fill in the API key field."
+msgstr "Lütfen API anahtarı alanını doldurun."
+
+#. translators: %s is an HTTP status code
+#: src/modules/Machine_Translation/Clients/Deepl.php:360
+msgid "The DeepL server sent an unexpected status code %d."
+msgstr "DeepL sunucusu beklenmeyen bir durum kodu %d gönderdi."
+
+#: src/modules/Machine_Translation/Clients/Deepl.php:357
+msgid "DeepL service unavailable."
+msgstr "DeepL hizmetine ulaşılamıyor."
+
+#: src/modules/Machine_Translation/Clients/Deepl.php:353
+msgid "Too many requests, DeepL servers are currently experiencing high load."
+msgstr "Çok fazla istek var, DeepL sunucuları şu anda yüksek yük altında."
+
+#: src/modules/Machine_Translation/Clients/Deepl.php:351
+msgid "Bad request."
+msgstr "Geçersiz istek."
+
+#: src/modules/Machine_Translation/Clients/Deepl.php:345
+msgid "The DeepL server cannot be reached."
+msgstr "DeepL sunucusuna ulaşılamıyor."
+
+#: src/modules/Machine_Translation/Clients/Deepl.php:343
+msgid "The DeepL quota for this billing period has been exceeded."
+msgstr "Bu fatura dönemi için DeepL kotası aşılmıştır."
+
+#: src/modules/Machine_Translation/Clients/Deepl.php:341
+msgid "Authentication failure. Please check your DeepL authentication key."
+msgstr "Kimlik doğrulama hatası. Lütfen DeepL kimlik doğrulama anahtarınızı kontrol edin."
+
+#: src/modules/Machine_Translation/Clients/Deepl.php:251
+#: src/modules/Machine_Translation/Clients/Deepl.php:316
+msgid "No translations have been returned by DeepL."
+msgstr "DeepL tarafından hiç çeviri geri gönderilmemiştir."
+
+#. translators: %1$s is a language name, %2$s is a language locale.
+#: src/modules/Machine_Translation/Clients/Deepl.php:205
+msgid "%1$s (%2$s) is not available as source language with DeepL."
+msgstr "%1$s (%2$s) DeepL ile kaynak dil olarak kullanılamaz."
+
+#. translators: %1$s is a language name, %2$s is a language locale.
+#: src/modules/Machine_Translation/Clients/Deepl.php:174
+msgid "%1$s (%2$s) is not available as target language with DeepL."
+msgstr "%1$s (%2$s) DeepL ile hedef dil olarak kullanılamaz."
+
+#: src/modules/Machine_Translation/Clients/Deepl.php:102
+msgid "The DeepL response is incomplete."
+msgstr "DeepL yanıtı eksiktir."
+
+#. translators: %s is the name of the machine translation service.
+#: src/modules/Machine_Translation/Posts/Button.php:50
+#: js/build/editors/post.js:618 js/build/editors/site.js:1607
+msgid "Deactivate %s machine translation"
+msgstr "%s makine çevirisini devre dışı bırak"
+
+#. translators: %s is the name of the machine translation service.
+#: src/modules/Machine_Translation/Posts/Button.php:45
+#: js/build/editors/post.js:620 js/build/editors/site.js:1609
+msgid "Activate %s machine translation"
+msgstr "%s makine çevirisini etkinleştir"
+
+#: src/modules/Machine_Translation/Posts/Action.php:189
+msgid "Unable to retrieve the translation."
+msgstr "Çeviri alınamıyor."
+
+#. translators: %s is a list of versions.
+#: src/modules/import-export/xliff/xliff-import.php:192
+msgid "The xliff version is not supported."
+msgstr "xliff sürümü desteklenmemektedir."
+
+#: src/modules/import-export/import/import-action.php:314
+msgid "Upload failed."
+msgstr "Yükleme başarısız."
+
+#: src/modules/import-export/import/import-action.php:296
+msgid "Error: Please select a file to upload."
+msgstr "Hata: Lütfen yüklemek için bir dosya seçin."
+
+#. translators: placeholders are URLs
+#: src/modules/import-export/import/import-action.php:223
+msgid "Error: The site targeted in the imported file does not match the current site. Found: %1$s. Expected: %2$s."
+msgstr "Hata: İçe aktarılan dosyada hedeflenen site geçerli siteyle eşleşmiyor. Bulunan: %1$s. Beklenen: %2$s."
+
+#: src/modules/import-export/export/view-export-file-format.php:17
+msgid "File format"
+msgstr "Dosya biçimi"
+
+#: src/modules/import-export/export/strings-form-trait.php:25
+msgid "Error: Please select a target language."
+msgstr "Hata: Lütfen bir hedef dil seçin."
+
+#: src/modules/import-export/export/export-strings-action.php:81
+#: src/modules/Machine_Translation/Strings/Action.php:111
+msgid "Sorry, some data is missing from the form submission."
+msgstr "Üzgünüz, form gönderiminde bazı veriler eksik."
+
+#: src/modules/import-export/export/export-download.php:95
+msgid "Error: Upload directory must be writable. Please contact your host provider."
+msgstr "Hata: Yükleme dizini yazılabilir olmalıdır. Lütfen bulundurma servis sağlayıcınızla iletişime geçin."
+
+#: src/modules/import-export/export/export-download.php:88
+msgid "Error: ZipArchive is required to download multiple files. Please contact your host provider."
+msgstr "Hata: Birden fazla dosya indirmek için ZipArchive gereklidir. Lütfen bulundurma servis sağlayıcınızla iletişime geçin."
+
+#: src/services/exporter/export-data-from-strings.php:60
+msgid "Error: No strings found."
+msgstr "Hata: Hiçbir dizge bulunamadı."
+
+#: src/services/exporter/export-data-from-strings.php:45
+msgid "Error: Default language not defined."
+msgstr "Hata: Varsayılan dil tanımlanmamış."
+
+#: src/modules/import-export/export/export-bulk-option.php:133
+#: src/modules/import-export/export/strings-form-trait.php:34
+msgid "Error: invalid target languages."
+msgstr "Hata: geçersiz hedef diller."
+
+#: src/modules/import-export/export/export-bulk-option.php:166
+msgid "The posts are already in the target language. Please select a different language for the translation."
+msgstr "Yazılar zaten hedef dilde. Lütfen çeviri için farklı bir dil seçin."
+
+#: src/modules/import-export/export/export-bulk-option.php:161
+msgid "The posts selected for translation have no language."
+msgstr "Çeviri için seçilen yazıların dili yok."
+
+#: src/modules/import-export/export/export-bulk-option.php:150
+msgid "The posts selected for translation could not be found."
+msgstr "Çeviri için seçilen yazılar bulunamadı."
+
+#: src/modules/sync-post/sync-post.php:79
+msgid "Synchronize translations in selected languages with the original items"
+msgstr "Seçili dillerdeki çevirileri orijinal öğelerle senkronize et"
+
+#: src/modules/import-export/import/view-tab-import-translations.php:29
+msgid "Publish"
+msgstr "Yayımla"
+
+#: src/modules/import-export/import/view-tab-import-translations.php:28
+msgid "Draft"
+msgstr "Taslak"
+
+#: src/modules/import-export/import/view-tab-import-translations.php:26
+msgid "Select the status of the imported posts"
+msgstr "İçe aktarılan yazıların durumunu seç"
+
+#. translators: %d is a number of terms translations
+#: src/modules/import-export/import/import-terms.php:94
+msgid "%d term translation updated."
+msgid_plural "%d terms translations updated."
+msgstr[0] "%d terim çevirisi güncellendi."
+msgstr[1] "%d terim çevirisi güncellendi."
+
+#. translators: %s is the post ID
+#: src/modules/import-export/import/import-posts.php:171
+msgid "Warning: a matching source wasn't found for post ID: %s"
+msgstr "Uyarı: Şu yazı kimliği için eşleşen bir kaynak bulunamadı: %s"
+
+#. translators: %d is a number of posts translations
+#: src/modules/import-export/import/import-posts.php:153
+msgid "%d post translation updated."
+msgid_plural "%d posts translations updated."
+msgstr[0] "%d yazı çevirisi güncellendi."
+msgstr[1] "%d yazı çevirisi güncellendi."
+
+#. translators: %s is the plugin's name.
+#: src/modules/import-export/import/import-action.php:245
+msgid "Error: The imported file has not been generated by %s."
+msgstr "Hata: İçe aktarılan dosya %s tarafından oluşturulmadı."
+
+#: src/modules/import-export/import-export.php:127
+msgid "Import translations"
+msgstr "Çevirileri içe aktar"
+
+#. translators: %s is a list of post titles.
+#: src/modules/import-export/export/export-bulk-option.php:291
+msgctxt "ambiguous posts list"
+msgid "- %s."
+msgstr "- %s."
+
+#: src/modules/import-export/export/export-bulk-option.php:283
+msgid "Ambiguous choice of contents to export. Please do not select contents that are translations of each other."
+msgstr "Dışa aktarılacak içeriğin belirsiz seçimi. Lütfen birbirinin çevirisi olan içerikleri seçmeyin."
+
+#. translators: %s is a post title.
+#: src/modules/import-export/export/export-bulk-option.php:278
+msgctxt "quoted post title"
+msgid "\"%s\""
+msgstr "\"%s\""
+
+#: src/modules/import-export/export/export-bulk-option.php:35
+msgid "Export selected content into a file"
+msgstr "Seçilen içeriği bir dosyaya dışa aktar"
+
+#: src/modules/import-export/import/view-tab-import-translations.php:21
+msgid "Upload a translation file"
+msgstr "Bir çeviri dosyası yükle"
+
+#. translators: %s is a suite of comma separate file formats, for example: PO,
+#. XLIFF
+#: src/modules/import-export/file-format/file-format-factory.php:148
+msgid "Error: Wrong file format. The supported file formats are: %s."
+msgstr "Hata: Yanlış dosya biçimi. Desteklenen dosya biçimleri şunlardır: %s."
+
+#: src/modules/import-export/xliff/xliff-import.php:73
+msgid "An error occurred during the import, please make sure your file is correctly formatted."
+msgstr "İçe aktarma sırasında bir hata oluştu, lütfen dosyanızın doğru biçimlendirildiğinden emin olun."
+
+#: src/modules/import-export/xliff/xliff-import.php:57
+msgid "Something went wrong during the file import."
+msgstr "Dosya içe aktarma sırasında bir sorun oluştu."
+
+#: src/modules/import-export/xliff/xliff-format.php:33
+#: src/modules/import-export/xliff/xliff-import.php:49
+msgid "Your PHP installation appears to be missing the libxml extension which is required by the importer."
+msgstr "İçe aktarıcı için gerekli olan libxml uzantısı php kurulumunuzda eksik görünüyor."
+
+#: src/modules/translate-slugs/settings-translate-slugs.php:31
+msgid "The module is automatically deactivated when using plain permalinks."
+msgstr "Yalın kalıcı bağlantılar kullanılırken modül otomatik olarak devre dışı bırakılır."
+
+#: src/modules/share-slug/settings-share-slug.php:35
+msgid "The module is automatically deactivated when using plain permalinks or when the language is set from the content in the URL modifications."
+msgstr "Modül, yalın kalıcı bağlantılar kullanıldığında veya dil URL değişikliklerinde içerikten ayarlandığında otomatik olarak devre dışı bırakılır."
+
+#: src/modules/locale-fallback/view-locale-fallback.php:13
+msgid "Locale fallback"
+msgstr "Yerelleştirme alternatif yedeği"
+
+#: src/modules/locale-fallback/view-locale-fallback.php:15
+msgid "WordPress locale to use if a translation file is not available in the main locale."
+msgstr "Bir çeviri dosyası ana yerel ayarda mevcut değilse kullanılacak WordPress yerel ayarı."
+
+#: src/modules/import-export/import-export.php:119
+msgid "Export string translations"
+msgstr "Dize çevirilerini dışa aktar"
+
+#: src/modules/import-export/export/view-tab-export-strings.php:62
+msgid "Download"
+msgstr "İndir"
+
+#: src/modules/import-export/export/view-tab-export-strings.php:42
+msgid "Export all groups"
+msgstr "Tüm grupları dışa aktar"
+
+#: src/modules/import-export/export/view-tab-export-strings.php:39
+#: src/modules/Machine_Translation/Views/string-form.php:38
+msgid "Filter group"
+msgstr "Grubu filtrele"
+
+#: src/modules/bulk-translate/view-bulk-translate.php:24
+#: src/modules/import-export/export/view-tab-export-strings.php:25
+#: src/modules/Machine_Translation/Views/string-form.php:24
+msgid "Target languages"
+msgstr "Hedef diller"
+
+#: src/modules/import-export/export/export-download.php:103
+#: src/modules/import-export/export/export-download.php:121
+msgid "Error: Impossible to create a Zip file."
+msgstr "Hata: Bir zip dosyası oluşturmak imkansız."
+
+#: src/modules/bulk-translate/bulk-translate.php:237
+msgid "Error: No target language has been selected. Please make sure to select at least one target language."
+msgstr "Hata: Hedef dil seçilmedi. Lütfen en az bir hedef dil seçtiğinizden emin olun."
+
+#: src/integrations/ACF/Field_Settings.php:123 js/build/editors/post.js:956
+msgid "Synchronize"
+msgstr "Eşitle"
+
+#: src/integrations/ACF/Field_Settings.php:122
+msgid "Copy once"
+msgstr "Bir kez kopyala"
+
+#: src/integrations/ACF/Field_Settings.php:121
+msgid "Ignore"
+msgstr "Yok say"
+
+#: src/modules/import-export/po/po-import.php:54
+msgid "Error: Invalid file."
+msgstr "Hata: Geçersiz dosya."
+
+#. translators: %s is a file format, for example PO
+#: src/modules/import-export/file-format/file-format-factory.php:145
+msgid "Error: Wrong file format. The only supported file format is %s."
+msgstr "Hata: Yanlış dosya biçimi. Desteklenen tek dosya biçimi şudur: %s."
+
+#: src/modules/import-export/import/view-tab-import-translations.php:33
+msgid "Upload"
+msgstr "Yükle"
+
+#: src/modules/import-export/import/import-action.php:277
+msgid "Error: You are trying to import a file in a language which doesn't exist on your site."
+msgstr "Hata: Sitenizde bulunmayan bir dilde bir dosyayı içe aktarmaya çalışıyorsunuz."
+
+#: src/modules/import-export/import/import-action.php:270
+msgid "Error: No target languages have been provided in the imported file."
+msgstr "Hata: İçe aktarılan dosyada hiç bir hedef dil belirtilmemiş."
+
+#. translators: %d is a number of strings translations
+#: src/modules/import-export/import/import-strings.php:87
+msgid "%d string translation updated."
+msgid_plural "%d string translations updated."
+msgstr[0] "%d metin çevirisi güncellendi."
+msgstr[1] "%d metin çevirisi güncellendi."
+
+#: dependencies/wpsyntex/updater/src/EDD_SL_Plugin_Updater.php:582
+msgid "Error"
+msgstr "Hata"
+
+#: dependencies/wpsyntex/updater/src/EDD_SL_Plugin_Updater.php:582
+msgid "You do not have permission to install plugin updates"
+msgstr "Eklenti güncellemelerini yükleme yetkiniz yok"
+
+#: dependencies/wpsyntex/updater/src/Settings.php:66
+msgid "Close"
+msgstr "Kapat"
+
+#: dependencies/wpsyntex/updater/src/Settings.php:60
+msgid "Manage licenses for Polylang Pro and add-ons."
+msgstr "Polylang Pro ve eklentileri için lisansları yönetin."
+
+#: dependencies/wpsyntex/updater/src/Settings.php:59
+msgid "License keys"
+msgstr "Lisans anahtarları"
+
+#: dependencies/wpsyntex/updater/src/views/view-field-row.php:52
+#: src/modules/active-languages/active-languages.php:178
+msgid "Activate"
+msgstr "Etkinleştir"
+
+#. translators: %s is a date
+#: dependencies/wpsyntex/updater/src/License.php:467
+msgid "Your license key expires on %s."
+msgstr "Lisansınızın süresi %s tarihinde bitecek."
+
+#. translators: %1$s is a date, %2$s is link start tag, %3$s is link end tag.
+#: dependencies/wpsyntex/updater/src/License.php:459
+msgid "Your license key will expire soon! Precisely, it will expire on %1$s. %2$sRenew your license key today!%3$s"
+msgstr "Lisans anahtarınızın süresi yakında dolacak! Tam olarak, %1$s tarihinde sona erecek. %2$sLisans anahtarınızı bugün yenileyin!%3$s"
+
+#: dependencies/wpsyntex/updater/src/License.php:454
+msgid "The license key never expires."
+msgstr "Lisans anahtarı hiçbir zaman geçerliliğini yitirmez."
+
+#: dependencies/wpsyntex/updater/src/views/view-field-row.php:50
+#: src/modules/active-languages/active-languages.php:186
+msgid "Deactivate"
+msgstr "Devredışı"
+
+#. translators: %1$s is link start tag, %2$s is link end tag
+#: dependencies/wpsyntex/updater/src/License.php:440
+msgid "Your license key has reached its activation limit. %1$sView possible upgrades%2$s now."
+msgstr "Lisans anahtarınız etkinleştirme sınırına ulaştı. %1$sOlası yükseltmeleri görüntüleyin%2$s."
+
+#. translators: %1$s is link start tag, %2$s is link end tag.
+#: dependencies/wpsyntex/updater/src/License.php:427
+msgid "This license key is not active for this URL. Please %1$svisit your account page%2$s to manage your license key URLs."
+msgstr "Bu lisans anahtarını bu adres için etkin değil. Lisans anahtarı adreslerinizi yönetmek için lütfen %1$shesap sayfanızı ziyaret edin%2$s."
+
+#. translators: %1$s is link start tag, %2$s is link end tag.
+#: dependencies/wpsyntex/updater/src/License.php:417
+msgid "Invalid license. Please %1$svisit your account page%2$s and verify it."
+msgstr "Geçersiz lisans. Lütfen %1$shesap sayfanızı ziyaret edin%2$s ve kontrol edin."
+
+#: dependencies/wpsyntex/updater/src/License.php:411
+msgid "Your license key has been disabled."
+msgstr "Lisansınız devre dışı bırakıldı."
+
+#. translators: %1$s is a date, %2$s is link start tag, %3$s is link end tag.
+#: dependencies/wpsyntex/updater/src/License.php:402
+msgid "Your license key expired on %1$s. Please %2$srenew your license key%3$s."
+msgstr "Lisans anahtarınızın süresi %1$s tarihinde doldu. Lütfen %2$slisans anahtarınızı yenileyin%3$s."
+
+#: src/integrations/ACF/Field_Settings.php:148 js/build/editors/post.js:2612
+#: js/build/editors/site.js:2493
+msgid "Translations"
+msgstr "Çeviriler"
+
+#: src/services/metabox-button/metabox-button.php:244
+#: js/build/editors/post.js:936
+msgid "You are about to overwrite an existing translation. Are you sure you want to proceed?"
+msgstr "Mevcut bir çevirinin üzerine yazmak üzeresiniz. Devam etmek istediğinizden emin misiniz?"
+
+#: src/integrations/ACF/Location_Language.php:27 js/build/editors/post.js:2082
+#: js/build/editors/post.js:2087 js/build/editors/site.js:1082
+msgid "Language"
+msgstr "Dil"
+
+#: src/modules/xdata/xdata-session-manager.php:63
+msgid "An error has occurred."
+msgstr "Bir hata oluştu."
+
+#: src/modules/translate-slugs/translate-slugs-model.php:536
+msgid "URL slugs"
+msgstr "URL kısa isimleri"
+
+#: src/modules/sync-post/sync-post-button.php:43
+msgid "Don't synchronize this post"
+msgstr "Bu yazıyı senkronize etme"
+
+#: src/modules/sync-post/sync-post-button.php:42 js/build/editors/post.js:877
+#: js/build/editors/post.js:931
+msgid "Synchronize this post"
+msgstr "Bu yazıyı senkronize et"
+
+#: src/modules/rest/V1/Untranslated_Posts.php:115
+msgid "Add this post's translation to results."
+msgstr "Bu yazının çevirisini sonuçlara ekleyin."
+
+#: src/modules/rest/V1/Untranslated_Posts.php:111
+msgid "Limit results to those matching a string."
+msgstr "Kayıt kümesini bir metin ile eşleşecek şekilde sınırlandır."
+
+#: src/modules/rest/V1/Untranslated_Posts.php:98
+msgid "Limit results to items in a language."
+msgstr "Sonuçları bir dildeki öğelerle sınırlandırın."
+
+#: src/modules/rest/V1/Untranslated_Posts.php:92
+msgid "Limit results to untranslated items in a language."
+msgstr "Sonuçları bir dildeki çevrilmemiş öğelerle sınırlandırın."
+
+#: src/modules/rest/V1/Untranslated_Posts.php:86
+msgid "Limit results to items of an object type."
+msgstr "Sonucu, bir nesne türünün öğeleriyle sınırlandır."
+
+#: src/modules/media/settings-advanced-media.php:50
+#: src/Options/Business/Media.php:105
+msgid "Automatically duplicate media in all languages when uploading a new file."
+msgstr "Yeni bir dosya yüklerken ortamı tüm dillerde otomatik olarak çoğaltın."
+
+#: src/modules/media/settings-advanced-media.php:33
+msgid "Activate languages and translations for media. Provides options for multilingual media management."
+msgstr "Ortam dosyaları için dilleri ve çevirileri etkinleştirin. Çok dilli ortam dosyası yönetimi için seçenekler sunar."
+
+#: src/modules/media/settings-advanced-media.php:32
+msgid "Media"
+msgstr "Ortam dosyası"
+
+#: src/modules/duplicate/duplicate.php:33
+msgid "Deactivate content duplication"
+msgstr "İçerik çoğaltmayı devre dışı bırak"
+
+#: src/modules/duplicate/duplicate.php:32
+msgid "Activate content duplication"
+msgstr "İçerik çoğaltmayı etkinleştir"
+
+#: src/modules/bulk-translate/view-bulk-translate.php:55
+msgid "Submit"
+msgstr "Gönder"
+
+#: src/modules/bulk-translate/view-bulk-translate.php:54
+#: js/build/editors/post.js:946 js/build/editors/post.js:2104
+#: js/build/editors/site.js:2150
+msgid "Cancel"
+msgstr "İptal"
+
+#: src/modules/media/admin-advanced-media.php:58
+#: src/modules/sync-post/sync-post.php:89
+msgid "Copy original items to selected languages"
+msgstr "Orijinal öğeleri seçilen dillere kopyala"
+
+#: src/modules/bulk-translate/view-bulk-translate.php:39
+msgid "Action"
+msgstr "Eylem"
+
+#: src/modules/bulk-translate/view-bulk-translate.php:20
+msgid "Bulk translate"
+msgstr "Toplu çeviri"
+
+#. translators: %d is a number of posts
+#: src/modules/bulk-translate/bulk-translate-option.php:204
+msgid "To avoid overwriting content, %d translation was not created."
+msgid_plural "To avoid overwriting content, %d translations were not created."
+msgstr[0] "İçeriğin üzerine yazılmasını önlemek için, %d çeviri oluşturulmadı."
+msgstr[1] "İçeriğin üzerine yazılmasını önlemek için, %d çeviri oluşturulmadı."
+
+#. translators: %d is a number of posts
+#: src/modules/bulk-translate/bulk-translate-option.php:192
+msgid "%d translation created."
+msgid_plural "%d translations created."
+msgstr[0] "%d çeviri oluşturuldu."
+msgstr[1] "%d çeviri oluşturuldu."
+
+#. translators: %s is a language name.
+#: src/modules/Machine_Translation/Posts/Action.php:141
+msgid "Sorry, you are not allowed to translate in %s."
+msgstr "Üzgünüm, %s dilinde çeviri yapmanıza izin verilmiyor."
+
+#: src/integrations/ACF/Field_Settings.php:137
+#: src/modules/bulk-translate/bulk-translate.php:285
+#: src/modules/Machine_Translation/Views/string-form.php:55
+msgid "Translate"
+msgstr "Çeviri Yap"
+
+#: src/modules/active-languages/active-languages.php:184
+msgid "Deactivate this language"
+msgstr "Bu dili devre dışı bırak"
+
+#: src/modules/active-languages/active-languages.php:176
+msgid "Activate this language"
+msgstr "Bu dili etkinleştir"
+
+#. Author of the plugin
+#: polylang.php
+msgid "WP SYNTEX"
+msgstr "WP SYNTEX"
+
+#. Description of the plugin
+#: polylang.php
+msgid "Adds multilingual capability to WordPress"
+msgstr "WordPress'e çokludil kabiliyeti kazandırır"
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: polylang.php
+msgid "https://polylang.pro"
+msgstr "https://polylang.pro"
+
+#. Plugin Name of the plugin
+#: polylang.php
+msgid "Polylang Pro"
+msgstr "Polylang Pro"

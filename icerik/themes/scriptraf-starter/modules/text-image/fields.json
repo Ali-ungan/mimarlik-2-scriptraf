@@ -1,0 +1,15 @@
+{
+  "name": "text-image",
+  "label": "Metin ve görsel",
+  "fields": [
+    { "name": "etiket", "label": "Etiket", "type": "text", "width": 50 },
+    { "name": "gorsel_konumu", "label": "Görsel konumu", "type": "choice", "choices": { "sag": "Sağda", "sol": "Solda" }, "default": "sag", "width": 50 },
+    { "name": "baslik", "label": "Başlık", "type": "text", "required": true, "instructions": "Vurgulanacak kelimeyi {süslü parantez} içine alın." },
+    { "name": "icerik", "label": "İçerik", "type": "wysiwyg" },
+    { "name": "maddeler", "label": "Maddeler", "type": "repeater", "button": "Madde ekle", "max": 6, "collapsed": "metin",
+      "fields": [ { "name": "metin", "label": "Metin", "type": "text" } ] },
+    { "name": "gorsel", "label": "Görsel", "type": "image", "instructions": "Önerilen boyut: 660×570px." },
+    { "name": "buton_metni", "label": "Buton metni", "type": "text", "width": 50 },
+    { "name": "buton_url", "label": "Buton bağlantısı", "type": "url", "width": 50 }
+  ]
+}

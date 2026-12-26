@@ -1,0 +1,77 @@
+/*
+ * ScriptRaf Formlar — yedek stiller.
+ * Hepsi :where() içinde (özgüllük 0): ScriptRaf teması .sr-notice / .sr-error / .sr-btn'i kendi tasarımıyla verir ve her zaman kazanır.
+ */
+
+.srf-hp {
+	position: absolute !important; /* Gizli alan hiçbir temada görünmemeli. */
+	left: -10000px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+[data-srf-message]:empty {
+	display: none;
+}
+
+:where([data-srf] .sr-notice) {
+	margin-top: 1rem;
+	padding: 0.875em 1em;
+	border-radius: var(--sr-radius, 8px);
+	background: var(--sr-color-surface, #f4f5f6);
+	color: var(--sr-color-text, #16181d);
+}
+
+:where([data-srf] .sr-notice--success) {
+	box-shadow: inset 4px 0 0 var(--sr-color-success, #0b6f52);
+}
+
+:where([data-srf] .sr-notice--error) {
+	box-shadow: inset 4px 0 0 var(--sr-color-danger, #b42318);
+}
+
+:where([data-srf] .sr-error) {
+	margin: 0.375em 0 0;
+	color: var(--sr-color-danger, #b42318);
+	font-size: 0.875em;
+}
+
+:where([data-srf] [aria-invalid="true"]) {
+	border-color: var(--sr-color-danger, #b42318);
+}
+
+:where([data-srf] [type="submit"][aria-busy="true"]) {
+	cursor: progress;
+	opacity: 0.7;
+}
+
+:where([data-srf] [type="submit"][aria-busy="true"])::after {
+	content: "";
+	display: inline-block;
+	width: 1em;
+	height: 1em;
+	margin-left: 0.5em;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	vertical-align: -0.125em;
+	animation: srf-spin 0.7s linear infinite;
+}
+
+:where([data-srf] [type="submit"][data-srf-state="sent"])::after {
+	content: "✓";
+	margin-left: 0.5em;
+}
+
+@keyframes srf-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:where([data-srf] [type="submit"][aria-busy="true"])::after {
+		animation: none;
+	}
+}

@@ -1,0 +1,72 @@
+/* ScriptRaf Diller: panel ekranları. Vurgu rengi panel temasından. */
+.srl-chips { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.srl-chip { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border: 1px solid transparent; border-radius: 6px; font-size: 12px; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; }
+.srl-chip.is-own { background: #eceef1; color: #3c434a; }
+.srl-chip.is-done { border-color: var(--wp-admin-theme-color, #2271b1); color: var(--wp-admin-theme-color, #2271b1); }
+.srl-chip.is-draft { border-style: dashed; }
+.srl-chip.is-add { border-color: #c3c4c7; color: #50575e; }
+.srl-chip.is-add:hover, .srl-chip.is-done:hover, .srl-chip.is-done:focus, .srl-chip.is-add:focus { background: var(--wp-admin-theme-color, #2271b1); border-color: var(--wp-admin-theme-color, #2271b1); color: #fff; }
+.srl-chip.is-off { background: #fcf0f1; color: #8a2424; }
+.column-srl { width: 150px; }
+.srf-table .srl-chips { display: flex; margin-top: 6px; }
+
+.srl-own label { display: block; margin-bottom: 4px; font-weight: 600; }
+.srl-own select { width: 100%; max-width: 280px; }
+.srl-list { margin: 12px 0; }
+.srl-list li { margin: 0; padding: 10px 0; border-top: 1px solid #e2e4e7; }
+.srl-lang-name { display: block; margin-bottom: 6px; font-weight: 600; }
+.srl-list details { margin-top: 8px; }
+.srl-list summary { cursor: pointer; color: #50575e; }
+.srl-list details select { width: 100%; margin-top: 6px; }
+.srl-unlink { display: block; margin-top: 6px; color: #50575e; font-size: 12px; }
+.srl-term { max-width: 420px; }
+
+.srl-tabs { margin: 0 0 20px; }
+.srl-lead { max-width: 760px; font-size: 14px; }
+.srl-table { margin-top: 16px; }
+.srl-table td, .srl-table th { vertical-align: middle; }
+.srl-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.srl-actions form { margin: 0; }
+.srl-wrap .srl-danger { border-color: #d63638; color: #b32d2e; }
+.srl-tag { display: inline-block; padding: 2px 8px; border-radius: 6px; background: #eceef1; color: #3c434a; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.srl-tag.is-live { background: #e2f4e8; color: #0a5c2b; }
+.srl-tag.is-wait { background: #fcf3d9; color: #6e4e00; }
+.srl-panel { max-width: 760px; margin-top: 24px; padding: 20px 24px; border: 1px solid #e2e4e7; border-radius: 10px; background: #fff; }
+.srl-panel h2 { margin-top: 0; }
+.srl-panel li { margin-bottom: 8px; }
+.srl-panel summary { cursor: pointer; }
+.srl-add { display: flex; flex-wrap: wrap; gap: 8px; }
+.srl-custom { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 12px; }
+.srl-custom label { display: grid; gap: 4px; }
+.srl-slugs .button-primary { margin-top: 12px; }
+.srl-bar { position: sticky; top: var(--wp-admin--admin-bar--height, 32px); z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 16px 0; padding: 12px 16px; border: 1px solid #e2e4e7; border-radius: 12px; background: #fff; }
+.srl-bar__label { color: #50575e; font-weight: 600; }
+.srl-bar .button-primary { margin-left: auto; }
+.srl-strings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.srl-string { display: grid; align-content: start; gap: 8px; padding: 14px 16px; border: 1px solid #e2e4e7; border-radius: 12px; background: #fff; }
+.srl-string label { color: #3c434a; font-weight: 600; overflow-wrap: anywhere; }
+.srl-string.is-eksik { border-color: #dba617; box-shadow: inset 3px 0 0 #dba617; }
+.srl-varsayilan { color: #646970; font-weight: 400; }
+@media (max-width: 960px) { .srl-strings { grid-template-columns: 1fr; } }
+
+@media (max-width: 782px) {
+	.srl-table thead { display: none; }
+	.srl-table, .srl-table tbody, .srl-table tr, .srl-table td { display: block; width: auto !important; }
+	.srl-table tr { padding: 10px 0; }
+	.srl-table td.srl-actions { display: flex; }
+	.srl-table td[data-label]::before { content: attr(data-label) ": "; color: #50575e; }
+}
+
+.subsubsub.srl-filter { float: none; clear: both; display: flex; flex-wrap: wrap; margin: 8px 0 0; }
+.srl-add select { max-width: 100%; }
+@media (max-width: 782px) { .srl-panel { padding: 16px; } .srl-add select, .srl-custom label { width: 100%; min-width: 0; } }
+
+/* Dil geçişi kutusu */
+.srl-switch { display: flex; flex-wrap: wrap; gap: 6px; }
+.srl-switch > * { display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 0 12px; border: 1px solid #d0d5db; border-radius: 8px; font-size: 13px; font-weight: 600; }
+.wp-admin .srl-switch a { color: #3c434a; text-decoration: none; }
+.wp-admin .srl-switch a:hover, .wp-admin .srl-switch a:focus { border-color: var(--wp-admin-theme-color, #2271b1); color: var(--wp-admin-theme-color, #2271b1); }
+.srl-switch .is-current { border-color: var(--wp-admin-theme-color, #2271b1); background: var(--wp-admin-theme-color, #2271b1); color: #fff; }
+.srl-switch .is-add { border-style: dashed; }
+.srl-switch em { font-weight: 400; }
+.srl-switch .dashicons { width: 16px; height: 16px; font-size: 16px; }

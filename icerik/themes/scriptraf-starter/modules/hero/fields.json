@@ -1,0 +1,15 @@
+{
+  "name": "hero",
+  "label": "Karşılama alanı",
+  "fields": [
+    { "name": "etiket", "label": "Etiket", "type": "text", "instructions": "Başlığın üstündeki kısa metin. Örnek: Mimarlık ofisi", "width": 50 },
+    { "name": "boyut", "label": "Boyut", "type": "choice", "choices": { "buyuk": "Büyük (anasayfa)", "kucuk": "Küçük (iç sayfa)" }, "default": "buyuk", "width": 50 },
+    { "name": "baslik", "label": "Başlık", "type": "text", "required": true, "instructions": "Vurgulanacak kelimeyi {süslü parantez} içine alın." },
+    { "name": "aciklama", "label": "Açıklama", "type": "textarea", "rows": 3 },
+    { "name": "gorsel", "label": "Görsel", "type": "image", "instructions": "Önerilen boyut: 1440×900px." },
+    { "name": "buton_metni", "label": "Buton metni", "type": "text", "width": 50 },
+    { "name": "buton_url", "label": "Buton bağlantısı", "type": "url", "width": 50 },
+    { "name": "ikinci_buton_metni", "label": "İkinci buton metni", "type": "text", "width": 50 },
+    { "name": "ikinci_buton_url", "label": "İkinci buton bağlantısı", "type": "url", "width": 50 }
+  ]
+}

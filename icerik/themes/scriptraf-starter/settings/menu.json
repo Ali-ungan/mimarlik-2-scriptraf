@@ -1,0 +1,24 @@
+{
+  "name": "menu",
+  "label": "Menü",
+  "order": 30,
+  "fields": [
+    { "type": "tab", "label": "Üst menü" },
+    { "name": "ust_menu", "label": "Bağlantılar", "type": "repeater", "button": "Bağlantı ekle", "collapsed": "baslik", "instructions": "Header'da görünen menü. Bir bağlantının altına açılır menü eklenebilir.",
+      "fields": [
+        { "name": "baslik", "label": "Başlık", "type": "text", "width": 50 },
+        { "name": "url", "label": "Bağlantı", "type": "url", "width": 50 },
+        { "name": "acilir", "label": "Açılır menü", "type": "repeater", "button": "Alt bağlantı ekle",
+          "fields": [
+            { "name": "baslik", "label": "Başlık", "type": "text", "width": 40 },
+            { "name": "url", "label": "Bağlantı", "type": "url", "width": 60 }
+          ] }
+      ] },
+    { "type": "tab", "label": "Alt menü" },
+    { "name": "alt_menu", "label": "Bağlantılar", "type": "repeater", "button": "Bağlantı ekle", "instructions": "Footer'da görünen menü.",
+      "fields": [
+        { "name": "baslik", "label": "Başlık", "type": "text", "width": 40 },
+        { "name": "url", "label": "Bağlantı", "type": "url", "width": 60 }
+      ] }
+  ]
+}

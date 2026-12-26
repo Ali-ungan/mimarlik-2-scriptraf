@@ -1,0 +1,11 @@
+/* ScriptRaf Metin Editörü — ayar ekranı. */
+.sre { max-width: 860px; }
+.sre h2 { margin: 24px 0 8px; font-size: 14px; }
+.sre-row { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; padding: 10px; border: 1px solid #dfe2e6; border-radius: 10px; background: #fff; }
+.sre-row[data-sre-row="off"] { border-style: dashed; background: none; }
+.sre-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 10px; border: 1px solid #dfe2e6; border-radius: 8px; background: #fff; color: #3a3f48; font-size: 13px; cursor: grab; }
+.sre-btn:hover { border-color: #9aa0a9; color: #16181d; }
+.sre-btn:focus-visible { outline: 2px solid var(--wp-admin-theme-color, #2271b1); outline-offset: 1px; }
+.sre-row:not([data-sre-row="off"]) .sre-btn__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sre-gap { width: 40px; min-height: 38px; border: 2px dashed #c5ccd4; border-radius: 8px; }
+.wrap.sre p.submit { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }

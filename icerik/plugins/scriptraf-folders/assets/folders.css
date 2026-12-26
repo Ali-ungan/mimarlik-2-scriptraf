@@ -1,0 +1,49 @@
+/* ScriptRaf Ortam Klasörleri */
+.srmf-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; align-items: start; }
+.srmf-layout > .media-frame { min-width: 0; }
+/* Araç çubuğu tek satır: süzgeçler solda, arama sağda; sığmazsa alta kayar ama aralık bozulmaz. */
+.srmf-layout .media-frame .media-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; height: auto; }
+.srmf-layout .media-toolbar :is(.media-toolbar-secondary, .media-toolbar-primary) { float: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; height: auto; max-width: none; margin: 0; padding: 0; }
+.srmf-layout .media-toolbar-secondary > * { float: none; margin: 0 !important; }
+.srmf-layout .media-toolbar-primary { flex: 1 1 200px; justify-content: flex-end; }
+.srmf-layout .media-toolbar-primary { flex-basis: 160px; min-width: 0; }
+.srmf-layout .media-frame .media-toolbar .media-toolbar-primary input.search { flex: 1 1 160px; width: 100%; min-width: 0; max-width: 260px; margin: 0; }
+/* Soldaki ağaç klasör süzgecinin ta kendisi: kütüphanede açılır liste fazlalık. Görsel seçme penceresinde ağaç yok, orada kalır. */
+.srmf-layout :is(#srmf-filter, label[for="srmf-filter"]) { display: none; }
+.srmf-layout .media-toolbar-primary .media-search-input-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.srmf-tree { position: sticky; top: 46px; max-height: calc(100vh - 70px); overflow: auto; margin-top: 10px; padding: 14px 10px; background: #fff; border: 1px solid #dcdcde; border-radius: 10px; }
+.srmf-tree__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 6px 10px; }
+.srmf-tree__head h2 { margin: 0; font-size: 14px; }
+.srmf-tree__list { margin: 0; }
+.srmf-tree__list li { margin: 0; }
+.srmf-node { display: flex; align-items: center; border-radius: 7px; padding-left: calc(var(--depth, 0) * 14px); }
+.srmf-node:hover { background: #f0f0f1; }
+.srmf-node.is-active { background: rgba(var(--wp-admin-theme-color--rgb, 34, 113, 177), 0.08); }
+.srmf-node.is-active .srmf-node__open { color: var(--wp-admin-theme-color, #2271b1); font-weight: 600; }
+.srmf-node.is-drop { background: var(--wp-admin-theme-color, #2271b1); outline: 2px dashed #fff; outline-offset: -4px; }
+.srmf-node.is-drop .srmf-node__open, .srmf-node.is-drop .srmf-node__count { color: #fff; }
+.srmf-node__open { display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; padding: 7px 6px; border: 0; background: none; color: #1d2327; font-size: 13px; text-align: left; cursor: pointer; }
+.srmf-node__open .dashicons { flex: none; width: 18px; height: 18px; font-size: 18px; color: #8c8f94; }
+.srmf-node__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.srmf-node__count { color: #646970; font-size: 12px; }
+.srmf-node__tool { display: none; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 5px; background: none; color: #646970; cursor: pointer; }
+.srmf-node__tool .dashicons { width: 16px; height: 16px; font-size: 16px; }
+.srmf-node__tool:hover { background: #dcdcde; color: #1d2327; }
+.srmf-node:hover .srmf-node__tool, .srmf-node:focus-within .srmf-node__tool { display: inline-flex; align-items: center; justify-content: center; }
+.srmf-node--edit { gap: 6px; padding: 3px 4px 3px calc(var(--depth, 0) * 14px + 6px); background: #fff; }
+.srmf-node--edit:hover { background: #fff; }
+.srmf-node--edit .dashicons { flex: none; width: 18px; height: 18px; font-size: 18px; color: #8c8f94; }
+.srmf-node__input { flex: 1; min-width: 0; min-height: 30px; padding: 0 8px; font-size: 13px; }
+.srmf-tree__error { margin: 10px 6px 0; padding: 8px 10px; border-radius: 7px; background: #fcedec; color: #8a1f17; font-size: 12.5px; }
+.srmf-tree__hint { margin: 12px 6px 0; color: #646970; font-size: 12px; }
+.srmf-tree__status:empty { display: none; }
+.srmf-tree__status { margin: 10px 6px 0; padding: 8px 10px; border-radius: 7px; background: #edfaef; color: #00450c; font-size: 12.5px; }
+.srmf-ghost { position: fixed; top: -100px; left: 0; padding: 6px 12px; border-radius: 999px; background: #1d2327; color: #fff; font: 600 13px/1.4 -apple-system, BlinkMacSystemFont, sans-serif; }
+.srmf-move { max-width: 200px; }
+.srmf-layout #posts-filter .tablenav.top .srmf-move { float: left; margin: 0 8px 0 0; }
+.srmf-dragging .srmf-node[data-folder]:not([data-folder=""]) { box-shadow: inset 0 0 0 1px #c3c4c7; }
+.srmf-layout #posts-filter .tablenav.top { margin-top: 10px; }
+@media (max-width: 960px) {
+	.srmf-layout { grid-template-columns: 1fr; }
+	.srmf-tree { position: static; max-height: none; }
+}
