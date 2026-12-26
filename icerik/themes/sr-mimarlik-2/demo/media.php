@@ -9,7 +9,7 @@
  */
 
 return array(
-	'terracotta-avlu-isik.jpg'    => array( 'Terrakota sıvalı kavisli duvarlar arasında, tepesindeki açıklıktan ışık alan avlu', 2048, 1364 ),
+	'terracotta-avlu-isik.jpg'    => array( 'Terrakota sıvalı kavisli duvarlar arasında, tepesindeki açıklıktan ışık alan avlu', 2560, 1704 ),
 	'tas-ev-tepe.jpg'             => array( 'Yamaçta, kuru taş duvarlı iki küçük taş ev ve önlerinde zeytin ağaçları', 2048, 2560 ),
 	'bej-siva-kutleler.jpg'       => array( 'Bej sıvalı kademeli duvarlar ve berrak gökyüzü', 2048, 1536 ),
 	'oker-duvar-golge.jpg'        => array( 'Akşam güneşinde uzun gölgeler düşen bej duvarda küçük kare pencere', 2048, 1365 ),
