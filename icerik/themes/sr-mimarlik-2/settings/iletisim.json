@@ -41,6 +41,7 @@
           "name": "url",
           "label": "Adres",
           "type": "url",
+          "search": false,
           "placeholder": "instagram.com/hesabiniz"
         }
       ]

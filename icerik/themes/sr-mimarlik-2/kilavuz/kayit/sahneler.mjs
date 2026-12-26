@@ -232,10 +232,15 @@ export default {
 		await h.tikla('#toplevel_page_srb-genel a[href$="page=srb-menu"]', 900);
 		await h.alt('Yeni bağlantı için Bağlantı ekle\'ye tıklayın');
 		await h.tikla(p.getByRole('button', { name: 'Bağlantı ekle' }).last(), 700);
-		await h.alt('Menüde görünecek adı ve bağlanacak sayfayı yazın');
+		await h.alt('Menüde görünecek adı yazın');
 		await p.evaluate(() => { document.activeElement.closest('[data-srb-row]').dataset.srkYeni = '1'; });
-		await h.yaz('[data-srk-yeni] [data-name="baslik"] input', 'Basında biz', { temizle: false });
-		await h.yaz('[data-srk-yeni] [data-name="url"] input', '/basinda-biz/', { temizle: false });
+		await h.yaz('[data-srk-yeni] [data-name="baslik"] input', 'Konut projeleri', { temizle: false });
+		await h.alt('Bağlantı kutusuna sayfanın adını yazıp listeden seçin: sayfa, proje, yazı ya da kategori');
+		await h.yaz('[data-srk-yeni] [data-name="url"] .srb-lookup__search', 'Konut', { temizle: false });
+		const konut = p.locator('[data-srk-yeni] .srb-lookup__option').filter({ has: p.locator('.srb-lookup__url', { hasText: '/projeler/konut/' }) }).first();
+		await konut.waitFor({ timeout: 10000 });
+		await h.bekle(600);
+		await h.tikla(konut, 900);
 		await h.alt('Sırayı değiştirmek için soldaki çizgilerden tutup sürükleyin');
 		const blog = p.locator('[data-srb-row]', { hasText: 'Blog' }).first();
 		await h.surukle(blog.locator('.srb-handle').first(), p.locator('[data-srb-row]', { hasText: 'Hakkımızda' }).first());

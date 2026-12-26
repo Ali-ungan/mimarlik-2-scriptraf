@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 return array(
 	'product'      => 'sr-mimarlik-2',      // ScriptRaf'taki ürün adresi (products.slug).
 	'name'         => 'Mimarlık 2',
-	'version'      => '0.1.0',                  // style.css ile aynı.
+	'version'      => '0.1.1',                  // style.css ile aynı.
 	// Yerel geliştirmede wp-config.php'de define( 'SCRIPTRAF_API_URL', 'http://scriptraf.test' ); ile ezilir.
 	'api'          => 'https://scriptraf.com/api/v1/licenses',
 	// ScriptRaf yanıtlarını doğrulayan açık anahtar (php artisan license:keys). Gizli değildir.

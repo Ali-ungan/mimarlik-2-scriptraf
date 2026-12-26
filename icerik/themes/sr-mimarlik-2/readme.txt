@@ -3,7 +3,7 @@ Contributors: scriptraf
 Requires at least: 6.2
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,7 +38,7 @@ scriptraf-editor.
 
 == Test edilen eklentiler ==
 
-scriptraf-builder 1.1.0, scriptraf-forms 1.2.0, scriptraf-seo 1.1.1, scriptraf-svg 1.1.0, scriptraf-images 1.0.0,
+scriptraf-builder 1.2.0, scriptraf-forms 1.2.1, scriptraf-seo 1.1.1, scriptraf-svg 1.1.0, scriptraf-images 1.0.0,
 scriptraf-languages 1.1.0, scriptraf-guard 1.0.2, scriptraf-demo 1.3.0. 375, 768 ve 1280 piksel genişlikte;
 Chromium, WebKit (Safari) ve Gecko (Firefox) motorlarında.
 
@@ -50,6 +50,11 @@ Chromium, WebKit (Safari) ve Gecko (Firefox) motorlarında.
   fotoğraflar Unsplash Lisansı ile yalnız demoda kullanılır, yeniden dağıtılmaz.
 
 == Değişiklikler ==
+
+= 0.1.1 =
+* Bağlantı kutuları aramalı: sayfa, proje, yazı ya da kategori adını yazıp listeden seçin; başka siteye bağlantı için adresi yapıştırın. Seçilen sayfanın adı değişse de bağlantı kırılmaz.
+* Proje ve yazı seçimi aramalı; seçilenler sürüklenerek sıralanır, sitede bu sırayla görünür.
+* Teşekkür e-postasının altında da ScriptRaf satırı yer alır.
 
 = 0.1.0 =
 * İlk sürüm.

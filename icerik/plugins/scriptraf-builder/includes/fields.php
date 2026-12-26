@@ -168,30 +168,19 @@ function srb_render_field( $field, $values, $template, $locked ) {
 
 		case 'post':
 		case 'term':
-			$multiple = ! empty( $field['multiple'] );
-			$selected = array_map( 'absint', (array) $value );
-			printf( '<select class="srb-input" data-srb-input%1$s%2$s%3$s>', $multiple ? ' multiple size="6"' : '', $id_attr, $disabled ); // phpcs:ignore WordPress.Security.EscapeOutput
-			if ( ! $multiple ) {
-				echo '<option value="">' . esc_html__( '— Seçin —', 'scriptraf-builder' ) . '</option>';
-			}
-			$options = srb_object_options( $field );
-			// Listede olmayan kayıtlı seçim (başka dilde ya da ilk 300'ün dışında) kaydederken kaybolmasın.
-			foreach ( array_diff( array_filter( $selected ), array_keys( $options ) ) as $extra ) {
-				$name = 'term' === $type ? get_term_field( 'name', $extra ) : get_the_title( $extra );
-				if ( $name && ! is_wp_error( $name ) ) {
-					$options[ $extra ] = $name;
-				}
-			}
-			foreach ( $options as $opt_id => $label ) {
-				printf( '<option value="%1$d"%2$s>%3$s</option>', (int) $opt_id, in_array( (int) $opt_id, $selected, true ) ? ' selected' : '', esc_html( $label ) );
-			}
-			echo '</select>';
+			srb_render_lookup( $field, $value, $id, $locked );
 			break;
 
 		case 'repeater':
 			srb_render_repeater( $field, is_array( $value ) ? $value : array(), $template, $locked );
 			break;
 
+		case 'url':
+			if ( false !== ( $field['search'] ?? true ) ) { // "search": false → yalnız elle adres (sosyal medya gibi).
+				srb_render_lookup( $field, $value, $id, $locked );
+				break;
+			}
+			// Aramasız bağlantı düz girdi olarak çizilir.
 		default: // text, url, email
 			$icons = array(
 				'url'   => 'admin-site-alt3',
@@ -208,7 +197,7 @@ function srb_render_field( $field, $values, $template, $locked ) {
 				$id_attr, // phpcs:ignore WordPress.Security.EscapeOutput
 				'' !== $hint ? ' placeholder="' . esc_attr( $hint ) . '"' : '', // phpcs:ignore WordPress.Security.EscapeOutput
 				isset( $field['maxlength'] ) ? ' maxlength="' . (int) $field['maxlength'] . '"' : '', // phpcs:ignore WordPress.Security.EscapeOutput
-				( 'url' === $type ? ' list="srb-pages"' : '' ) . $disabled // phpcs:ignore WordPress.Security.EscapeOutput
+				$disabled // phpcs:ignore WordPress.Security.EscapeOutput
 			);
 			echo isset( $icons[ $type ] ) ? '</div>' : '';
 	}
@@ -220,35 +209,217 @@ function srb_render_field( $field, $values, $template, $locked ) {
 }
 
 /**
- * post / term alanının seçenekleri.
+ * Aramalı seçici: bağlantı (sayfa, proje, yazı, kategori… ya da elle adres), yazı ya da terim.
+ * Seçenekler yazdıkça srb_lookup isteğiyle gelir; seçilenler kart olarak durur, çoklu seçimde sürüklenerek sıralanır.
  *
- * ponytail: düz <select>, en fazla 300 kayıt; daha büyük listede aramalı seçici gerekir.
- *
- * @param array $field Tanım.
- * @return array kimlik → ad
+ * @param array  $field  Tanım.
+ * @param mixed  $value  Saklanan değer.
+ * @param string $id     Arama kutusunun kimliği ('' ise şablon).
+ * @param bool   $locked Salt okunur.
  */
-function srb_object_options( $field ) {
-	if ( 'term' === $field['type'] ) {
-		$terms = get_terms(
-			array(
-				'taxonomy'   => $field['taxonomy'] ?? 'category',
-				'hide_empty' => false,
-				'number'     => 300,
-			)
+function srb_render_lookup( $field, $value, $id, $locked ) {
+	$type  = $field['type'];
+	$typed = '';
+	if ( 'url' === $type ) {
+		$item   = srb_lookup_item( srb_link_ref( trim( (string) $value ) ), true );
+		$chosen = $item ? array( $item ) : array();
+		$typed  = $item ? '' : (string) $value;
+		$query  = array();
+		$hint   = __( 'Sayfa, proje, yazı arayın ya da adres yapıştırın', 'scriptraf-builder' );
+	} else {
+		$ids    = array_filter( array_map( 'absint', (array) $value ) );
+		$chosen = array_filter( array_map( fn( $v ) => srb_lookup_item( $type . ':' . $v, false ), $ids ) );
+		$query  = 'term' === $type ? array( 'taxonomy' => $field['taxonomy'] ?? 'category' ) : array( 'post_type' => (array) ( $field['post_type'] ?? 'page' ) );
+		$hint   = __( 'Arayın ya da listeden seçin', 'scriptraf-builder' );
+	}
+	printf(
+		'<div class="srb-lookup" data-srb-input data-srb-lookup="%1$s" data-query="%2$s"%3$s%4$s><ul class="srb-lookup__chosen">',
+		esc_attr( $type ),
+		esc_attr( wp_json_encode( (object) $query ) ),
+		'url' !== $type && ! empty( $field['multiple'] ) ? ' data-multiple' : '',
+		$locked ? ' data-locked' : ''
+	);
+	foreach ( $chosen as $item ) {
+		srb_lookup_chip( $item, $locked );
+	}
+	echo '</ul><div class="srb-affix"><span class="dashicons dashicons-search" aria-hidden="true"></span>';
+	printf(
+		'<input type="text" class="srb-input srb-lookup__search" role="combobox" aria-autocomplete="list" aria-expanded="false" autocomplete="off" value="%1$s" placeholder="%2$s"%3$s%4$s>',
+		esc_attr( $typed ),
+		esc_attr( $hint ),
+		$id ? ' id="' . esc_attr( $id ) . '"' : '', // phpcs:ignore WordPress.Security.EscapeOutput
+		$locked ? ' disabled' : ''
+	);
+	echo '</div></div>';
+}
+
+/**
+ * Seçilmiş öğe kartı. admin.js aynı yapıyı lookupChip ile kurar.
+ *
+ * @param array $item   srb_lookup_item.
+ * @param bool  $locked Salt okunur.
+ */
+function srb_lookup_chip( $item, $locked ) {
+	printf(
+		'<li class="srb-lookup__item" data-value="%1$s"><span class="srb-lookup__title">%2$s</span><span class="srb-lookup__kind">%3$s</span>%4$s%5$s</li>',
+		esc_attr( $item['value'] ),
+		esc_html( $item['title'] ),
+		esc_html( $item['kind'] ),
+		$item['url'] ? '<a class="srb-lookup__url" href="' . esc_url( $item['url'] ) . '" target="_blank" rel="noopener">' . esc_html( $item['url'] ) . '</a>' : '', // phpcs:ignore WordPress.Security.EscapeOutput
+		$locked ? '' : '<button type="button" class="srb-lookup__remove" data-srb-lookup-remove aria-label="' . esc_attr( sprintf( /* translators: %s: öğe adı */ __( 'Kaldır: %s', 'scriptraf-builder' ), $item['title'] ) ) . '"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button>' // phpcs:ignore WordPress.Security.EscapeOutput
+	);
+}
+
+/**
+ * Seçimin kartta görünen bilgisi. Silinmiş ya da çöpteki içerik null döner.
+ *
+ * @param string $ref  "post:12", "term:5", "archive:proje".
+ * @param bool   $link Bağlantı alanı mı (değer ref) yoksa yazı/terim alanı mı (değer kimlik).
+ * @return array|null {value, title, kind, url}
+ */
+function srb_lookup_item( $ref, $link ) {
+	if ( ! srb_is_link_ref( $ref ) ) {
+		return null;
+	}
+	list( $kind, $key ) = explode( ':', $ref, 2 );
+	if ( 'post' === $kind ) {
+		$post = get_post( (int) $key );
+		$type = $post ? get_post_type_object( $post->post_type ) : null;
+		if ( ! $type || 'trash' === $post->post_status ) {
+			return null;
+		}
+		$status = 'publish' === $post->post_status ? '' : ' · ' . get_post_status_object( $post->post_status )->label;
+		$title  = html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ); // Başlık filtresi ’ gibi işaretleri &#8217; yapar.
+		$item   = array(
+			'title' => '' !== $title ? $title : __( '(adsız)', 'scriptraf-builder' ),
+			'kind'  => $type->labels->singular_name . $status,
+			'url'   => (string) get_permalink( $post ),
 		);
-		return is_array( $terms ) ? wp_list_pluck( $terms, 'name', 'term_id' ) : array();
+	} elseif ( 'term' === $kind ) {
+		$term = get_term( (int) $key );
+		$tax  = $term && ! is_wp_error( $term ) ? get_taxonomy( $term->taxonomy ) : null;
+		if ( ! $tax ) {
+			return null;
+		}
+		$url  = get_term_link( $term );
+		$item = array(
+			'title' => html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' ),
+			'kind'  => $tax->labels->singular_name,
+			'url'   => is_wp_error( $url ) ? '' : $url,
+		);
+	} else {
+		$type = get_post_type_object( $key );
+		if ( ! $type || ! $type->has_archive ) {
+			return null;
+		}
+		$item = array(
+			'title' => $type->labels->name,
+			'kind'  => __( 'Liste sayfası', 'scriptraf-builder' ),
+			'url'   => (string) get_post_type_archive_link( $key ),
+		);
+	}
+
+	return array( 'value' => $link ? $ref : $key ) + $item;
+}
+
+/**
+ * Seçicinin önerileri, türe göre gruplu. Arama yalnız başlıkta yapılır.
+ *
+ * ponytail: grup başına ilk 8 (bağlantı) / 50 (yazı, terim) kayıt; daha fazlası aranarak bulunur, sayfalama yok.
+ *
+ * @param string $mode  url | post | term.
+ * @param string $q     Arama.
+ * @param array  $query post_type / taxonomy.
+ * @return array [{label, items}]
+ */
+function srb_lookup( $mode, $q, $query ) {
+	$groups = array();
+	if ( 'term' === $mode ) {
+		$tax      = (string) ( $query['taxonomy'] ?? '' );
+		$groups[] = srb_lookup_terms( taxonomy_exists( $tax ) ? $tax : 'category', $q, 50, false );
+	} elseif ( 'post' === $mode ) {
+		foreach ( array_filter( array_map( 'strval', (array) ( $query['post_type'] ?? 'page' ) ), 'post_type_exists' ) as $type ) {
+			$groups[] = srb_lookup_posts( $type, $q, 50, false );
+		}
+	} else {
+		$per = '' === $q ? 8 : 20;
+		// Önce sayfalar, sonra sitenin kendi türleri (proje…), en sonda yazılar.
+		$types = array_diff( get_post_types( array( 'public' => true ) ), array( 'attachment', 'page', 'post' ) );
+		foreach ( array_merge( array( 'page' ), $types, array( 'post' ) ) as $type ) {
+			if ( post_type_exists( $type ) ) {
+				$groups[] = srb_lookup_posts( $type, $q, $per, true );
+			}
+		}
+		foreach ( get_taxonomies( array( 'public' => true, 'show_ui' => true ) ) as $tax ) {
+			if ( 'post_format' !== $tax ) {
+				$groups[] = srb_lookup_terms( $tax, $q, $per, true );
+			}
+		}
+	}
+
+	return array_values( array_filter( $groups, fn( $g ) => $g['items'] ) );
+}
+
+/**
+ * Bir yazı türünün önerileri. Bağlantıda yalnız yayındakiler; liste sayfası (arşiv) varsa başa eklenir.
+ *
+ * @param string $type Yazı türü.
+ * @param string $q    Arama.
+ * @param int    $n    En fazla.
+ * @param bool   $link Bağlantı alanı için mi.
+ * @return array {label, items}
+ */
+function srb_lookup_posts( $type, $q, $n, $link ) {
+	$obj   = get_post_type_object( $type );
+	$items = array();
+	if ( $link && $obj->has_archive && ( '' === $q || false !== mb_stripos( $obj->labels->name, $q ) ) ) {
+		$items[] = srb_lookup_item( 'archive:' . $type, true );
 	}
 	$posts = get_posts(
 		array(
-			'post_type'   => $field['post_type'] ?? 'page',
-			'post_status' => array( 'publish', 'private', 'draft' ),
-			'numberposts' => 300,
-			'orderby'     => 'title',
-			'order'       => 'ASC',
+			'post_type'        => $type,
+			'post_status'      => $link || ! current_user_can( 'edit_others_posts' ) ? 'publish' : array( 'publish', 'future', 'draft', 'pending', 'private' ),
+			'numberposts'      => $n,
+			's'                => $q,
+			'search_columns'   => array( 'post_title' ),
+			'orderby'          => '' !== $q ? 'relevance' : ( $obj->hierarchical ? 'menu_order title' : 'date' ),
+			'order'            => $obj->hierarchical && '' === $q ? 'ASC' : 'DESC',
+			'suppress_filters' => false, // scriptraf-languages düzenlenen dilin içeriğini getirsin.
+		)
+	);
+	foreach ( $posts as $post ) {
+		$items[] = srb_lookup_item( 'post:' . $post->ID, $link );
+	}
+
+	return array(
+		'label' => $obj->labels->name,
+		'items' => array_values( array_filter( $items ) ),
+	);
+}
+
+/**
+ * Bir taksonominin önerileri.
+ *
+ * @param string $tax  Taksonomi.
+ * @param string $q    Arama.
+ * @param int    $n    En fazla.
+ * @param bool   $link Bağlantı alanı için mi.
+ * @return array {label, items}
+ */
+function srb_lookup_terms( $tax, $q, $n, $link ) {
+	$terms = get_terms(
+		array(
+			'taxonomy'   => $tax,
+			'hide_empty' => false,
+			'number'     => $n,
+			'name__like' => $q,
 		)
 	);
 
-	return wp_list_pluck( $posts, 'post_title', 'ID' );
+	return array(
+		'label' => get_taxonomy( $tax )->labels->name,
+		'items' => is_array( $terms ) ? array_values( array_filter( array_map( fn( $t ) => srb_lookup_item( 'term:' . $t->term_id, $link ), $terms ) ) ) : array(),
+	);
 }
 
 /**

@@ -114,7 +114,8 @@ function srb_sanitize( $field, $value ) {
 		case 'code':
 			return current_user_can( 'unfiltered_html' ) ? trim( (string) $value ) : wp_kses_post( (string) $value );
 		case 'url':
-			return esc_url_raw( trim( (string) $value ) );
+			$value = trim( (string) $value );
+			return srb_is_link_ref( $value ) ? $value : srb_link_ref( esc_url_raw( $value ) );
 		case 'email':
 			return sanitize_email( (string) $value );
 		case 'date':
@@ -232,6 +233,8 @@ function srb_normalize( $field, $value ) {
 				'size' => $path && file_exists( $path ) ? (int) filesize( $path ) : 0,
 				'mime' => (string) get_post_mime_type( $file_id ),
 			);
+		case 'url':
+			return srb_link_url( null === $value ? (string) ( $field['default'] ?? '' ) : (string) $value );
 		case 'post':
 		case 'term':
 			$ids = array_values( array_filter( array_map( 'absint', (array) $value ) ) );
@@ -306,4 +309,62 @@ function srb_stored_modules( $post_id ) {
 			fn( $m ) => is_array( $m ) && ! empty( $m['module'] ) && ! empty( $m['id'] )
 		)
 	);
+}
+
+/**
+ * Bağlantı alanında site içi seçim mi: "post:12", "term:5", "archive:proje".
+ * Seçim kimlikle saklanır; sayfanın adı, dili ya da sitenin alan adı değişse de bağlantı kırılmaz.
+ *
+ * @param string $value Değer.
+ * @return bool
+ */
+function srb_is_link_ref( $value ) {
+	return (bool) preg_match( '/^(post|term):\d+$|^archive:[a-z0-9_-]+$/', (string) $value );
+}
+
+/**
+ * Site içi sayfa adresini (/hakkimizda/ ya da tam adres) seçime çevirir. Dış adres, #çapa, ?sorgu aynen kalır.
+ *
+ * @param string $url Adres.
+ * @return string
+ */
+function srb_link_ref( $url ) {
+	$url  = (string) $url;
+	$home = home_url();
+	if ( '' === $url || srb_is_link_ref( $url ) || strpbrk( $url, '?#' ) ) {
+		return $url;
+	}
+	$path = '/' === $url[0] && '/' !== ( $url[1] ?? '' );
+	if ( ! $path && 0 !== strpos( $url, $home . '/' ) && $url !== $home ) {
+		return $url;
+	}
+	$id = url_to_postid( $path ? home_url( $url ) : $url );
+	if ( ! $id ) { // Yazı adresleri /blog/%postname%/ ise /blog/ sayfası url_to_postid'de yazı sanılır.
+		$page = get_page_by_path( trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' ) );
+		$id   = $page ? $page->ID : 0;
+	}
+
+	return $id ? 'post:' . $id : $url;
+}
+
+/**
+ * Bağlantı alanının değeri sitedeki adresine çevrilir. Yayında olmayan ya da silinen içerik boş döner (öğe gizlenir).
+ *
+ * @param string $value Saklanan değer.
+ * @return string
+ */
+function srb_link_url( $value ) {
+	if ( ! srb_is_link_ref( $value ) ) {
+		return $value;
+	}
+	list( $kind, $key ) = explode( ':', $value, 2 );
+	if ( 'post' === $kind ) {
+		return 'publish' === get_post_status( (int) $key ) ? (string) get_permalink( (int) $key ) : '';
+	}
+	if ( 'term' === $kind ) {
+		$url = get_term_link( (int) $key );
+		return is_wp_error( $url ) ? '' : $url;
+	}
+
+	return (string) get_post_type_archive_link( $key );
 }

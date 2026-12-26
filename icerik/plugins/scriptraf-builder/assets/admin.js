@@ -43,10 +43,18 @@
 				return $in.find( '.srb-media__item' ).map( function () {
 					return Number( $( this ).data( 'id' ) );
 				} ).get();
+			case 'url':
+				if ( $in.is( '.srb-lookup' ) ) {
+					var $chip = $in.find( '.srb-lookup__item' ).first();
+					return $chip.length ? String( $chip.attr( 'data-value' ) ) : $.trim( $in.find( '.srb-lookup__search' ).val() );
+				}
+				break;
 			case 'post':
 			case 'term':
-				var v = $in.val();
-				return Array.isArray( v ) ? v.map( Number ) : Number( v ) || 0;
+				var ids = $in.find( '.srb-lookup__item' ).map( function () {
+					return Number( $( this ).attr( 'data-value' ) );
+				} ).get();
+				return $in.is( '[data-multiple]' ) ? ids : ids[ 0 ] || 0;
 			case 'repeater':
 				return $in.children( '[data-srb-rows]' ).children( '[data-srb-row]' ).filter( function () {
 					return ! isBlankLine( this );
@@ -240,6 +248,21 @@
 		$( scope ).find( '[data-srb-rows]' ).each( function () {
 			if ( ! $( this ).closest( 'template' ).length && ! $( this ).closest( '.is-locked' ).length && ! $( this ).sortable( 'instance' ) ) {
 				$( this ).sortable( opts( '> [data-srb-row]', '> .srb-handle, > .srb-row__bar .srb-handle' ) );
+			}
+		} );
+		$( scope ).find( '.srb-lookup[data-multiple]:not([data-locked]) > .srb-lookup__chosen' ).each( function () {
+			if ( ! $( this ).closest( 'template' ).length && ! $( this ).sortable( 'instance' ) ) {
+				$( this ).sortable( {
+					items: '> li',
+					axis: 'y',
+					tolerance: 'pointer',
+					cancel: 'a, button',
+					placeholder: 'srb-lookup__item srb-placeholder',
+					forcePlaceholderSize: true,
+					stop: function () {
+						$( this ).closest( '.srb-lookup' ).find( '.srb-lookup__search' ).trigger( 'change' );
+					}
+				} );
 			}
 		} );
 	}
@@ -485,6 +508,9 @@
 			return;
 		}
 		e.preventDefault();
+		if ( $( this ).closest( '.srb-lookup.is-open' ).length ) {
+			return; // Açık öneri listesinde Enter seçim yapar (lookup).
+		}
 		var $line = $( this ).closest( '.srb-line' );
 		if ( $line.length && ! isBlankLine( $line[ 0 ] ) ) {
 			var $next = $line.next( '.srb-line' );
@@ -605,7 +631,7 @@
 		if ( ! draft && $f[ 0 ].hasAttribute( 'data-required' ) && isEmpty( value ) ) {
 			return i18n.required;
 		}
-		if ( 'url' === type && value && ( /\s/.test( value ) || ! /^(https?:\/\/[^\/]|\/|#|\?|mailto:|tel:|sms:|whatsapp:)/i.test( value ) ) ) {
+		if ( 'url' === type && value && ( /\s/.test( value ) || ! /^(https?:\/\/[^\/]|\/|#|\?|mailto:|tel:|sms:|whatsapp:|post:\d|term:\d|archive:)/i.test( value ) ) ) {
 			return i18n.badUrl;
 		}
 		if ( 'email' === type && value && ! $f.find( '[data-srb-input]' )[ 0 ].checkValidity() ) {
@@ -622,7 +648,7 @@
 	}
 
 	$( document ).on( 'change', '.srb-field--url input, .srb-field--email input', function () {
-		if ( 'url' === this.type ) {
+		if ( $( this ).closest( '.srb-field--url' ).length ) {
 			this.value = fixUrl( this.value );
 		}
 		showError( $( this ).closest( '.srb-field' ), fieldError( $( this ).closest( '.srb-field' ), true ) );
@@ -738,6 +764,181 @@
 			dirty = false;
 			window.location.reload();
 		}
+	} );
+
+	/*
+	 * Aramalı seçici (fields.php: srb_render_lookup). Bağlantı alanı sayfa, proje, yazı, kategori… seçer ya da elle
+	 * yazılan adresi tutar; yazı/terim alanı kimlik tutar. Öneriler yazdıkça srb_lookup isteğiyle gelir.
+	 */
+	var lookupCache = {};
+	var lookupTimer = 0;
+
+	function isAddress( q ) {
+		return /^(https?:\/\/|\/|#|\?|mailto:|tel:|sms:|whatsapp:)/i.test( q ) || fixUrl( q ) !== q;
+	}
+
+	// Seçilmiş öğe kartı: srb_lookup_chip ile aynı yapı.
+	function lookupChip( item ) {
+		var $li = $( '<li class="srb-lookup__item">' ).attr( 'data-value', item.value );
+		$( '<span class="srb-lookup__title">' ).text( item.title ).appendTo( $li );
+		$( '<span class="srb-lookup__kind">' ).text( item.kind ).appendTo( $li );
+		if ( item.url ) {
+			$( '<a class="srb-lookup__url" target="_blank" rel="noopener">' ).attr( 'href', item.url ).text( item.url ).appendTo( $li );
+		}
+		$( '<button type="button" class="srb-lookup__remove" data-srb-lookup-remove><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button>' )
+			.attr( 'aria-label', fmt( i18n.removeItem, item.title ) ).appendTo( $li );
+		return $li;
+	}
+
+	function lookupClose( $box ) {
+		$box.removeClass( 'is-open' ).children( '.srb-lookup__menu' ).remove();
+		$box.find( '.srb-lookup__search' ).attr( 'aria-expanded', 'false' ).removeAttr( 'aria-activedescendant' );
+	}
+
+	function lookupActive( $box, $opt ) {
+		$box.find( '.srb-lookup__option.is-active' ).removeClass( 'is-active' );
+		if ( $opt.length ) {
+			$opt.addClass( 'is-active' )[ 0 ].scrollIntoView( { block: 'nearest' } );
+			$box.find( '.srb-lookup__search' ).attr( 'aria-activedescendant', $opt.attr( 'id' ) );
+		}
+	}
+
+	function lookupShow( $box, groups, q ) {
+		var $menu = $box.children( '.srb-lookup__menu' ).empty();
+		var chosen = $box.find( '.srb-lookup__item' ).map( function () {
+			return String( $( this ).attr( 'data-value' ) );
+		} ).get();
+		var n = 0;
+		var add = function ( item ) {
+			var $o = $( '<div role="option" class="srb-lookup__option">' ).attr( 'id', $menu.attr( 'id' ) + '-' + ( n++ ) ).data( 'item', item );
+			$( '<span class="srb-lookup__title">' ).text( item.title ).appendTo( $o );
+			if ( item.url ) {
+				$( '<span class="srb-lookup__url">' ).text( item.url.replace( /^https?:\/\/[^\/]+/, '' ) || '/' ).appendTo( $o );
+			}
+			$o.attr( 'aria-selected', chosen.indexOf( String( item.value ) ) > -1 ? 'true' : 'false' ).appendTo( $menu );
+		};
+		if ( 'url' === $box.data( 'srb-lookup' ) && q && isAddress( q ) ) {
+			$( '<div class="srb-lookup__group" role="presentation">' ).text( i18n.typedAddress ).appendTo( $menu );
+			add( { typed: fixUrl( q ), title: fixUrl( q ), value: '' } );
+		}
+		groups.forEach( function ( g ) {
+			$( '<div class="srb-lookup__group" role="presentation">' ).text( g.label ).appendTo( $menu );
+			g.items.forEach( add );
+		} );
+		if ( ! n ) {
+			$( '<div class="srb-lookup__empty">' ).text( q ? i18n.noMatch : i18n.noItems ).appendTo( $menu );
+		}
+		if ( q ) {
+			lookupActive( $box, $menu.children( '.srb-lookup__option' ).first() );
+		}
+	}
+
+	function lookupLoad( $box ) {
+		var q = $.trim( $box.find( '.srb-lookup__search' ).val() );
+		var query = JSON.stringify( $box.data( 'query' ) || {} );
+		var key = $box.data( 'srb-lookup' ) + '|' + query + '|' + q;
+		clearTimeout( lookupTimer );
+		if ( lookupCache[ key ] ) {
+			return lookupShow( $box, lookupCache[ key ], q );
+		}
+		lookupTimer = setTimeout( function () {
+			$.get( window.ajaxurl, { action: 'srb_lookup', _ajax_nonce: i18n.lookupNonce, mode: $box.data( 'srb-lookup' ), query: query, q: q } ).done( function ( r ) {
+				if ( r && r.success ) {
+					lookupCache[ key ] = r.data;
+					if ( $box.hasClass( 'is-open' ) && q === $.trim( $box.find( '.srb-lookup__search' ).val() ) ) {
+						lookupShow( $box, r.data, q );
+					}
+				}
+			} );
+		}, q ? 200 : 0 );
+	}
+
+	function lookupOpen( $box ) {
+		if ( $box.is( '[data-locked]' ) ) {
+			return;
+		}
+		if ( ! $box.hasClass( 'is-open' ) ) {
+			var id = 'srb-l' + ( ++uid );
+			$box.addClass( 'is-open' ).append( $( '<div class="srb-lookup__menu" role="listbox">' ).attr( 'id', id ).append( $( '<div class="srb-lookup__empty">' ).text( i18n.loading ) ) );
+			$box.find( '.srb-lookup__search' ).attr( { 'aria-expanded': 'true', 'aria-controls': id } );
+		}
+		lookupLoad( $box );
+	}
+
+	function lookupPick( $box, item ) {
+		var $input = $box.find( '.srb-lookup__search' );
+		var $list = $box.children( '.srb-lookup__chosen' );
+		var multiple = $box.is( '[data-multiple]' );
+		if ( undefined !== item.typed ) {
+			$input.val( item.typed );
+		} else {
+			var has = $list.children().filter( function () {
+				return String( $( this ).attr( 'data-value' ) ) === String( item.value );
+			} ).length;
+			if ( ! multiple ) {
+				$list.empty();
+			}
+			if ( ! multiple || ! has ) {
+				$list.append( lookupChip( item ) );
+			}
+			$input.val( '' );
+		}
+		lookupClose( $box );
+		$input.trigger( 'change' );
+		( multiple || undefined !== item.typed ? $input : $list.find( '[data-srb-lookup-remove]' ).last() ).trigger( 'focus' );
+	}
+
+	$( document ).on( 'click', '.srb-lookup__search', function () {
+		if ( ! $( this ).closest( '.srb-lookup' ).hasClass( 'is-open' ) ) {
+			lookupOpen( $( this ).closest( '.srb-lookup' ) );
+		}
+	} );
+
+	$( document ).on( 'input', '.srb-lookup__search', function () {
+		lookupOpen( $( this ).closest( '.srb-lookup' ) );
+	} );
+
+	$( document ).on( 'keydown', '.srb-lookup__search', function ( e ) {
+		var $box = $( this ).closest( '.srb-lookup' );
+		var $opts = $box.find( '.srb-lookup__option' );
+		var $cur = $opts.filter( '.is-active' );
+		var open = $box.hasClass( 'is-open' );
+		if ( 'ArrowDown' === e.key || 'ArrowUp' === e.key ) {
+			e.preventDefault();
+			if ( ! open ) {
+				return lookupOpen( $box );
+			}
+			var i = $opts.index( $cur ) + ( 'ArrowDown' === e.key ? 1 : -1 );
+			lookupActive( $box, $opts.eq( Math.max( 0, Math.min( $opts.length - 1, i ) ) ) );
+		} else if ( 'Enter' === e.key && open ) {
+			e.preventDefault();
+			return $cur.length ? lookupPick( $box, $cur.data( 'item' ) ) : lookupClose( $box );
+		} else if ( 'Escape' === e.key && open ) {
+			e.preventDefault();
+			e.stopImmediatePropagation(); // Modül penceresi kapanmasın, yalnız liste kapansın.
+			lookupClose( $box );
+		}
+	} );
+
+	// Listeye tıklamak arama kutusundan odağı almaz (kaydırma çubuğu dahil).
+	$( document ).on( 'mousedown', '.srb-lookup__menu', function ( e ) {
+		e.preventDefault();
+		var $opt = $( e.target ).closest( '.srb-lookup__option' );
+		if ( $opt.length ) {
+			lookupPick( $( this ).closest( '.srb-lookup' ), $opt.data( 'item' ) );
+		}
+	} );
+
+	$( document ).on( 'focusout', '.srb-lookup', function ( e ) {
+		if ( ! e.relatedTarget || ! $.contains( this, e.relatedTarget ) ) {
+			lookupClose( $( this ) );
+		}
+	} );
+
+	$( document ).on( 'click', '[data-srb-lookup-remove]', function () {
+		var $box = $( this ).closest( '.srb-lookup' );
+		$( this ).closest( '.srb-lookup__item' ).remove();
+		$box.find( '.srb-lookup__search' ).trigger( 'change' ).trigger( 'focus' );
 	} );
 
 	$( function () {

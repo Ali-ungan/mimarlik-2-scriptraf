@@ -52,9 +52,34 @@ function srb_enqueue() {
 			'pick'          => __( 'Seç', 'scriptraf-builder' ),
 			'remove'        => __( 'Kaldır', 'scriptraf-builder' ),
 			'invalidType'   => __( 'Bu alana yalnız şu dosya türleri eklenebilir: %s', 'scriptraf-builder' ),
+			'lookupNonce'   => wp_create_nonce( 'srb_lookup' ),
+			'loading'       => __( 'Yükleniyor…', 'scriptraf-builder' ),
+			'noMatch'       => __( 'Eşleşen bir şey yok. Başka bir kelime deneyin.', 'scriptraf-builder' ),
+			'noItems'       => __( 'Henüz seçilecek bir şey yok.', 'scriptraf-builder' ),
+			'typedAddress'  => __( 'Yazdığınız adres', 'scriptraf-builder' ),
+			'removeItem'    => __( 'Kaldır: %s', 'scriptraf-builder' ),
 		)
 	);
 }
+
+// Aramalı seçicinin önerileri (fields.php: srb_lookup).
+add_action(
+	'wp_ajax_srb_lookup',
+	function () {
+		check_ajax_referer( 'srb_lookup' );
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+		$query = json_decode( wp_unslash( (string) ( $_GET['query'] ?? '' ) ), true );
+		wp_send_json_success(
+			srb_lookup(
+				sanitize_key( wp_unslash( $_GET['mode'] ?? 'url' ) ),
+				sanitize_text_field( wp_unslash( $_GET['q'] ?? '' ) ),
+				is_array( $query ) ? $query : array()
+			)
+		);
+	}
+);
 
 /*
  * ---------------------------------------------------------------------------

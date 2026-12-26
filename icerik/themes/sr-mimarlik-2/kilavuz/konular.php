@@ -186,7 +186,7 @@ return array(
 				'video'   => $v( 'menu-duzenle' ),
 				'adimlar' => array(
 					__( '<strong>Site Ayarları › Menü</strong>\'ye girin.', 'sr-mimarlik-2' ),
-					__( '<strong>Bağlantı ekle</strong>\'ye tıklayın; menüde görünecek adı ve sayfanın adresini yazın. Adres alanına yazmaya başlayınca sayfalarınız listelenir.', 'sr-mimarlik-2' ),
+					__( '<strong>Bağlantı ekle</strong>\'ye tıklayın; menüde görünecek adı yazın. Bağlantı kutusuna sayfanın adını yazıp listeden seçin: sayfa, proje, yazı ya da kategori olabilir. Başka bir siteye bağlanacaksanız adresi yapıştırın.', 'sr-mimarlik-2' ),
 					__( 'Sırayı değiştirmek için bağlantıyı soldaki çizgilerden tutup sürükleyin.', 'sr-mimarlik-2' ),
 					__( '<strong>Kaydet</strong>\'e basın.', 'sr-mimarlik-2' ),
 				),

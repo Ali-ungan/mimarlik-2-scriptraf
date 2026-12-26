@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ScriptRaf Builder
  * Description:       Sayfaları hazır bölümlerden (modüllerden) kurmanızı ve site ayarlarını tek yerden yönetmenizi sağlar.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            ScriptRaf

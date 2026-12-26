@@ -37,7 +37,6 @@ function srf_default_mail_body() {
 	.table td{padding:10px 4px;border-bottom:1px solid #e5e7eb;vertical-align:top;}
 	.label{width:40%;font-size:14px;font-weight:600;color:#374151;}
 	.value{font-size:15px;color:#4b5563;word-break:break-word;}
-	.footer{text-align:center;background:#f9fafb;padding:16px;font-size:13px;color:#9ca3af;}
 	@media only screen and (max-width:600px){.content{padding:20px;}.table td{display:block;width:100%;padding:4px 0;border:0;}.table tr{display:block;padding:10px 0;border-bottom:1px solid #e5e7eb;}}
 	</style>
 </head>
@@ -51,7 +50,6 @@ function srf_default_mail_body() {
 				{{fields}}
 			</table>
 		</div>
-		<div class="footer"><strong><a href="https://scriptraf.com" style="color:#6b7280;text-decoration:none;">ScriptRaf</a></strong> - Tüm hakları saklıdır - {{year}}</div>
 	</div>
 </body>
 </html>
@@ -80,7 +78,6 @@ function srf_default_autoreply_body() {
 	.content{padding:24px 32px;color:#1f2937;}
 	.content h2{margin:0 0 18px;font-size:20px;font-weight:600;color:#111827;}
 	.content p{margin:0 0 16px;font-size:15px;line-height:1.6;color:#4b5563;}
-	.footer{text-align:center;background:#f9fafb;padding:16px;font-size:13px;color:#9ca3af;}
 	@media only screen and (max-width:600px){.content{padding:20px;}}
 	</style>
 </head>
@@ -92,7 +89,6 @@ function srf_default_autoreply_body() {
 			<p>Web sitemiz üzerinden gönderdiğiniz form bize ulaştı. En kısa sürede sizinle iletişime geçeceğiz.</p>
 			<p>Saygılarımızla,<br><strong>{{site_name}}</strong></p>
 		</div>
-		<div class="footer">© {{year}} {{site_name}}</div>
 	</div>
 </body>
 </html>
@@ -130,8 +126,13 @@ function srf_render_template( $template, $context, $html = true ) {
 	$map['{{logo}}']      = $html && $logo ? '<img class="logo" src="' . esc_url( $logo ) . '" alt="' . esc_attr( get_bloginfo( 'name' ) ) . '">' : '';
 
 	$out = preg_replace( '/\{\{\s*[\w.\-]+\s*\}\}/', '', strtr( $template, $map ) );
+	if ( ! $html ) {
+		return trim( preg_replace( '/\s+/u', ' ', $out ) );
+	}
+	// Alt satır şablonda değil: panelde şablon değiştirilse de her iki mailin sonunda durur.
+	$footer = '<div style="max-width:600px;margin:0 auto;padding:16px;text-align:center;font-family:-apple-system,\'Segoe UI\',Roboto,Arial,sans-serif;font-size:13px;color:#9ca3af;"><strong><a href="https://scriptraf.com" style="color:#6b7280;text-decoration:none;">ScriptRaf</a></strong> - Tüm hakları saklıdır - ' . wp_date( 'Y' ) . '</div>';
 
-	return $html ? $out : trim( preg_replace( '/\s+/u', ' ', $out ) );
+	return false !== stripos( $out, '</body>' ) ? preg_replace( '#</body>#i', $footer . '</body>', $out, 1 ) : $out . $footer;
 }
 
 /**
