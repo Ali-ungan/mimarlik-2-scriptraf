@@ -3,7 +3,7 @@ Contributors: scriptraf
 Requires at least: 6.2
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.1.1
+Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,9 @@ Chromium, WebKit (Safari) ve Gecko (Firefox) motorlarında.
   fotoğraflar Unsplash Lisansı ile yalnız demoda kullanılır, yeniden dağıtılmaz.
 
 == Değişiklikler ==
+
+= 1.0.0 =
+* Hero kubbesi sade: üstteki ışık noktaları kaldırıldı.
 
 = 0.1.1 =
 * Bağlantı kutuları aramalı: sayfa, proje, yazı ya da kategori adını yazıp listeden seçin; başka siteye bağlantı için adresi yapıştırın. Seçilen sayfanın adı değişse de bağlantı kırılmaz.

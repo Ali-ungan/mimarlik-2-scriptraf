@@ -1033,24 +1033,6 @@
 		background: linear-gradient(to top, rgb(14 13 11 / 0.82) 0%, rgb(14 13 11 / 0.45) 38%, rgb(14 13 11 / 0) 68%);
 	}
 
-	/* Fil gözleri: kubbedeki ışık delikleri, açılışta sırayla yanar. */
-	.hero__goz {
-		position: absolute;
-		left: calc(50% - 45% * cos(var(--a)));
-		top: calc(var(--kubbe-h) * (1 - 0.86 * sin(var(--a))));
-		width: clamp(0.45rem, 0.7vw, 0.65rem);
-		aspect-ratio: 1;
-		border-radius: 50%;
-		background: var(--color-isik);
-		box-shadow: 0 0 0 3px rgb(14 13 11 / 0.28);
-		transform: translate(-50%, -50%);
-	}
-
-	.js .hero__goz {
-		animation: goz-yan 0.7s var(--ease-sakin) both;
-		animation-delay: calc(0.5s + var(--i) * 0.11s);
-	}
-
 	.hero__metin {
 		position: absolute;
 		inset: auto 0 0;
@@ -2624,13 +2606,6 @@
 		opacity: 1;
 		transform: none;
 		filter: none;
-	}
-}
-
-@keyframes goz-yan {
-	from {
-		opacity: 0;
-		transform: translate(-50%, -50%) scale(0.2);
 	}
 }
 

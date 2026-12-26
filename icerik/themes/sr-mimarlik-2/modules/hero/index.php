@@ -1,6 +1,6 @@
 <?php
 /**
- * Kubbe (giriş): üstü tek yay çizen büyük fotoğraf ya da video; kubbede sırayla yanan ışık delikleri.
+ * Kubbe (giriş): üstü tek yay çizen büyük fotoğraf ya da video.
  * Altta ana cümle ve proje türü seçimi: her seçenek görüşme formunu o türle açar (formun ilk adımı).
  * Masaüstünde seçim görselin içinde sağ altta, mobilde görselin altında. Görsel öncelikli yüklenir (LCP).
  *
@@ -38,9 +38,6 @@ $secim = ob_get_clean();
 <section class="hero" id="<?php echo esc_attr( $module['id'] ); ?>">
 	<div class="hero__kubbe kubbe">
 		<?php echo mimar2_img( $gorsel, '100vw', '', $ilk ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-		<?php for ( $i = 0; $i < 7; $i++ ) : ?>
-			<span class="hero__goz" style="--i: <?php echo (int) $i; ?>; --a: <?php echo esc_attr( (string) ( 22.5 * ( $i + 1 ) ) ); ?>deg" aria-hidden="true"></span>
-		<?php endfor; ?>
 		<div class="hero__metin">
 			<div>
 				<<?php echo $ilk ? 'h1' : 'h2'; ?> class="hero__baslik"><?php echo nl2br( esc_html( $baslik ) ); ?></<?php echo $ilk ? 'h1' : 'h2'; ?>>
