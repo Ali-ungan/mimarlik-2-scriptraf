@@ -24,7 +24,7 @@ $toplam = count( $adimlar );
 					<h2 class="baslik-2"><?php echo esc_html( $data['baslik'] ); ?></h2>
 				<?php endif; ?>
 				<?php if ( ! empty( $data['aciklama'] ) ) : ?>
-					<p class="soluk max-w-sm"><?php echo nl2br( esc_html( $data['aciklama'] ) ); ?></p>
+					<div class="sr-prose soluk max-w-sm text-base"><?php echo wp_kses_post( $data['aciklama'] ); ?></div>
 				<?php endif; ?>
 			</div>
 		</div>
@@ -47,7 +47,7 @@ $toplam = count( $adimlar );
 							</p>
 							<h3 class="mt-4 text-[clamp(1.5rem,2.4vw,2.125rem)] font-light leading-tight tracking-tight"><?php echo esc_html( $adim['baslik'] ); ?></h3>
 							<?php if ( ! empty( $adim['metin'] ) ) : ?>
-								<p class="soluk mt-3 max-w-md"><?php echo nl2br( esc_html( $adim['metin'] ) ); ?></p>
+								<div class="sr-prose soluk mt-3 max-w-md text-base"><?php echo wp_kses_post( $adim['metin'] ); ?></div>
 							<?php endif; ?>
 						</div>
 					</div>

@@ -22,7 +22,7 @@ if ( '' === $baslik ) {
 <div class="bolum-basi">
 	<h2 class="baslik-2 max-w-[22ch]"<?php echo ! empty( $id ) ? ' id="' . esc_attr( $id ) . '"' : ''; ?>><?php echo esc_html( $baslik ); ?></h2>
 	<?php if ( '' !== $aciklama ) : ?>
-		<p class="soluk max-w-sm"><?php echo nl2br( esc_html( $aciklama ) ); ?></p>
+		<div class="sr-prose soluk max-w-sm text-base"><?php echo wp_kses_post( $aciklama ); ?></div>
 	<?php endif; ?>
 	<?php if ( '' !== $url && '' !== $buton ) : ?>
 		<a class="ok-link" href="<?php echo esc_url( $url ); ?>"<?php echo mimar2_gorusme_attr( $url ); // phpcs:ignore WordPress.Security.EscapeOutput ?>><?php echo esc_html( $buton ); ?> <?php echo mimar2_ok(); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>

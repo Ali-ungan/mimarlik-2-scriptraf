@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ScriptRaf Çerez İzni
  * Description:       KVKK uyumlu çerez bandı: ziyaretçi analiz, pazarlama ve işlevsel çerezleri ayrı ayrı kabul ya da reddeder. Google Analytics, Meta Pixel gibi izleme kodları yalnız izin verilen kategori için çalışır.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Requires Plugins:  scriptraf-builder
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SRCS_VERSION', '1.0.0' );
+define( 'SRCS_VERSION', '1.0.1' );
 
 /**
  * Kategoriler: ad → etiket, varsayılan açıklama, hazır servisler.
@@ -73,9 +73,9 @@ add_filter(
 			$fields[] = array( 'type' => 'tab', 'label' => $def['label'] );
 			$fields[] = array(
 				'name'         => 'izleme_' . $cat,
-				'label'        => __( 'Bu kategoriyi çerez bandında göster', 'scriptraf-consent' ),
+				'label'        => /* srl:panel */ __( 'Bu kategoriyi çerez bandında göster', 'scriptraf-consent' ),
 				'type'         => 'toggle',
-				'instructions' => $def['text'] . ' ' . __( 'Kapalıyken bu kategori bantta görünmez ve kodları hiç çalışmaz.', 'scriptraf-consent' ),
+				'instructions' => $def['text'] . ' ' . /* srl:panel */ __( 'Kapalıyken bu kategori bantta görünmez ve kodları hiç çalışmaz.', 'scriptraf-consent' ),
 			);
 			$show = array( 'field' => 'izleme_' . $cat, 'value' => true );
 			foreach ( $def['services'] as $key => $service ) {
@@ -83,34 +83,34 @@ add_filter(
 			}
 			$fields[] = array(
 				'name'         => 'izleme_' . $cat . '_kod',
-				'label'        => __( 'Özel kod', 'scriptraf-consent' ),
+				'label'        => /* srl:panel */ __( 'Özel kod', 'scriptraf-consent' ),
 				'type'         => 'code',
 				'rows'         => 6,
 				'show_if'      => $show,
-				'instructions' => __( 'Servisin verdiği <script> kodunu olduğu gibi yapıştırın; ziyaretçi bu kategoriye izin verince çalışır. Listede olan servisler için yalnız kimliği yukarıya yazmanız yeterli.', 'scriptraf-consent' ),
+				'instructions' => /* srl:panel */ __( 'Servisin verdiği <script> kodunu olduğu gibi yapıştırın; ziyaretçi bu kategoriye izin verince çalışır. Listede olan servisler için yalnız kimliği yukarıya yazmanız yeterli.', 'scriptraf-consent' ),
 			);
 		}
 		$defs['izleme'] = array(
 			'name'   => 'izleme',
-			'label'  => __( 'İzleme kodları', 'scriptraf-consent' ),
+			'label'  => /* srl:panel */ __( 'İzleme kodları', 'scriptraf-consent' ),
 			'order'  => 60,
 			'global' => true,
 			'fields' => $fields,
 		);
 
 		$texts = array(
-			array( 'name' => 'cerez_baslik', 'label' => __( 'Başlık', 'scriptraf-consent' ), 'type' => 'text', 'default' => __( 'Çerez tercihleriniz', 'scriptraf-consent' ) ),
-			array( 'name' => 'cerez_metin', 'label' => __( 'Metin', 'scriptraf-consent' ), 'type' => 'textarea', 'rows' => 3, 'default' => __( 'Sitenin çalışması için gerekli çerezleri kullanıyoruz. İzin verirseniz deneyiminizi iyileştirmek için ek çerezler de kullanırız. Tercihinizi istediğiniz zaman değiştirebilirsiniz.', 'scriptraf-consent' ) ),
-			array( 'name' => 'cerez_sayfa', 'label' => __( 'Çerez / KVKK aydınlatma sayfası', 'scriptraf-consent' ), 'type' => 'post', 'post_type' => 'page', 'instructions' => __( 'Bantta "Ayrıntılı bilgi" bağlantısı olarak görünür.', 'scriptraf-consent' ) ),
-			array( 'name' => 'cerez_zorunlu', 'label' => __( 'Zorunlu çerezlerin açıklaması', 'scriptraf-consent' ), 'type' => 'text', 'default' => __( 'Sitenin güvenli ve doğru çalışması için gereklidir; kapatılamaz.', 'scriptraf-consent' ) ),
+			array( 'name' => 'cerez_baslik', 'label' => /* srl:panel */ __( 'Başlık', 'scriptraf-consent' ), 'type' => 'text', 'default' => __( 'Çerez tercihleriniz', 'scriptraf-consent' ) ),
+			array( 'name' => 'cerez_metin', 'label' => /* srl:panel */ __( 'Metin', 'scriptraf-consent' ), 'type' => 'textarea', 'rows' => 3, 'default' => __( 'Sitenin çalışması için gerekli çerezleri kullanıyoruz. İzin verirseniz deneyiminizi iyileştirmek için ek çerezler de kullanırız. Tercihinizi istediğiniz zaman değiştirebilirsiniz.', 'scriptraf-consent' ) ),
+			array( 'name' => 'cerez_sayfa', 'label' => /* srl:panel */ __( 'Çerez / KVKK aydınlatma sayfası', 'scriptraf-consent' ), 'type' => 'post', 'post_type' => 'page', 'instructions' => /* srl:panel */ __( 'Bantta "Ayrıntılı bilgi" bağlantısı olarak görünür.', 'scriptraf-consent' ) ),
+			array( 'name' => 'cerez_zorunlu', 'label' => /* srl:panel */ __( 'Zorunlu çerezlerin açıklaması', 'scriptraf-consent' ), 'type' => 'text', 'default' => __( 'Sitenin güvenli ve doğru çalışması için gereklidir; kapatılamaz.', 'scriptraf-consent' ) ),
 		);
 		foreach ( srcs_categories() as $cat => $def ) {
 			/* translators: %s: kategori adı */
-			$texts[] = array( 'name' => 'cerez_' . $cat, 'label' => sprintf( __( '%s çerezlerinin açıklaması', 'scriptraf-consent' ), $def['label'] ), 'type' => 'text', 'default' => $def['text'] );
+			$texts[] = array( 'name' => 'cerez_' . $cat, 'label' => sprintf( /* srl:panel */ __( '%s çerezlerinin açıklaması', 'scriptraf-consent' ), $def['label'] ), 'type' => 'text', 'default' => $def['text'] );
 		}
 		$defs['cerez'] = array(
 			'name'   => 'cerez',
-			'label'  => __( 'Çerez bandı', 'scriptraf-consent' ),
+			'label'  => /* srl:panel */ __( 'Çerez bandı', 'scriptraf-consent' ),
 			'order'  => 61,
 			'fields' => $texts,
 		);
@@ -131,12 +131,12 @@ add_action(
 				$id = trim( (string) sr_option( 'izleme_' . $key, '' ) );
 				if ( '' !== $id && ! preg_match( $service[1], $id ) ) {
 					/* translators: 1: servis, 2: örnek kimlik */
-					$bad[] = sprintf( __( '%1$s (örnek: %2$s)', 'scriptraf-consent' ), $service[0], $service[4] );
+					$bad[] = sprintf( /* srl:panel */ __( '%1$s (örnek: %2$s)', 'scriptraf-consent' ), $service[0], $service[4] );
 				}
 			}
 		}
 		if ( $bad ) {
-			echo '<div class="notice notice-error inline"><p>' . esc_html__( 'Şu kimlikler beklenen biçimde değil ve sitede çalışmıyor:', 'scriptraf-consent' ) . ' ' . esc_html( implode( ', ', $bad ) ) . '</p></div>';
+			echo '<div class="notice notice-error inline"><p>' . /* srl:panel */ esc_html__( 'Şu kimlikler beklenen biçimde değil ve sitede çalışmıyor:', 'scriptraf-consent' ) . ' ' . esc_html( implode( ', ', $bad ) ) . '</p></div>';
 		}
 	}
 );

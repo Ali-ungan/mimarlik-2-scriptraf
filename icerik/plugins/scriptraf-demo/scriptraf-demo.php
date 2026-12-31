@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ScriptRaf Demo Modu
  * Description:       Siteyi gezilebilir ama değiştirilemez bir tanıtım sitesine çevirir. Yalnız ScriptRaf demo sitelerinde açılır; sizin sitenizde bir şey yapmaz.
- * Version:           1.3.0
+ * Version:           1.4.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            ScriptRaf
@@ -220,6 +220,90 @@ add_action(
 
 add_filter( 'removable_query_args', fn( $args ) => array_merge( $args, array( 'srdm' ) ) );
 
+/*
+ * Ziyaretçi paneli: ScriptRaf ürün sayfasındaki "Paneli gör" düğmesi <demo>/?demo-panel adresine gelir; ziyaretçi
+ * parolasız "demo" hesabıyla panele girer. Hesap yönetici gibi her ekranı görür (müşterinin paneli böyle görünür),
+ * kaydetme yukarıdaki genel engelle zaten durur; ayrıca kullanıcılar, dışa aktarma ve site sağlığı (sunucu bilgisi) kapalı.
+ */
+define( 'SRDM_VISITOR', 'demo' );
+
+/**
+ * Ziyaretçi hesabı; yoksa açılır (parolası rastgele, kimse bilmez).
+ *
+ * @return int Kullanıcı kimliği (0: açılamadı).
+ */
+function srdm_visitor_id() {
+	$user = get_user_by( 'login', SRDM_VISITOR );
+	if ( ! $user ) {
+		$id = wp_insert_user(
+			array(
+				'user_login'   => SRDM_VISITOR,
+				'user_pass'    => wp_generate_password( 64, true, true ),
+				'user_email'   => 'demo@example.com',
+				'display_name' => __( 'Demo ziyaretçisi', 'scriptraf-demo' ),
+				'role'         => 'administrator',
+			)
+		);
+		$user = is_wp_error( $id ) ? get_user_by( 'login', SRDM_VISITOR ) : get_user_by( 'id', $id ); // Aynı anda iki ilk istek.
+	}
+
+	return $user ? (int) $user->ID : 0;
+}
+
+/**
+ * Oturumdaki kullanıcı demo ziyaretçisi mi?
+ *
+ * @param int $user_id Kullanıcı (0: oturumdaki).
+ * @return bool
+ */
+function srdm_is_visitor( $user_id = 0 ) {
+	$user = $user_id ? get_user_by( 'id', $user_id ) : wp_get_current_user();
+
+	return $user && SRDM_VISITOR === $user->user_login;
+}
+
+add_action(
+	'init',
+	function () {
+		if ( ! isset( $_GET['demo-panel'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- herkese açık giriş bağlantısı.
+			return;
+		}
+		if ( ! is_user_logged_in() ) {
+			$id = srdm_visitor_id();
+			if ( ! $id ) {
+				srdm_deny();
+			}
+			// ponytail: tüm ziyaretçiler tek hesabı paylaşır; oturum listesi büyümesin diye 300'ü geçince sıfırlanır.
+			$sessions = WP_Session_Tokens::get_instance( $id );
+			if ( count( $sessions->get_all() ) > 300 ) {
+				$sessions->destroy_all();
+			}
+			wp_set_auth_cookie( $id, false );
+		}
+		wp_safe_redirect( admin_url() );
+		exit;
+	},
+	1
+);
+
+// Ziyaretçi oturumu 2 saat sürer (tarayıcı kapanınca da biter).
+add_filter( 'auth_cookie_expiration', fn( $length, $user_id ) => srdm_is_visitor( $user_id ) ? 2 * HOUR_IN_SECONDS : $length, 10, 2 );
+
+// Ziyaretçiden kapatılan yetkiler: başka hesapların bilgisi, içeriğin toplu dışa aktarımı ve sunucu ayrıntıları.
+add_filter(
+	'user_has_cap',
+	function ( $allcaps, $caps, $args, $user ) {
+		if ( $user instanceof WP_User && SRDM_VISITOR === $user->user_login ) {
+			foreach ( array( 'list_users', 'create_users', 'edit_users', 'delete_users', 'promote_users', 'remove_users', 'export', 'import', 'export_others_personal_data', 'erase_others_personal_data', 'manage_privacy_options', 'view_site_health_checks' ) as $cap ) {
+				$allcaps[ $cap ] = false;
+			}
+		}
+		return $allcaps;
+	},
+	10,
+	4
+);
+
 add_action(
 	'admin_bar_menu',
 	function ( $bar ) {
@@ -247,7 +331,7 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		wp_register_script( 'srdm-onizleme', false, array(), '1.3.0', false );
+		wp_register_script( 'srdm-onizleme', false, array(), '1.4.0', false );
 		wp_enqueue_script( 'srdm-onizleme' );
 		wp_add_inline_script(
 			'srdm-onizleme',

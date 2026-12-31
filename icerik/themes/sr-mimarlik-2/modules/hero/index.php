@@ -42,7 +42,7 @@ $secim = ob_get_clean();
 			<div>
 				<<?php echo $ilk ? 'h1' : 'h2'; ?> class="hero__baslik"><?php echo nl2br( esc_html( $baslik ) ); ?></<?php echo $ilk ? 'h1' : 'h2'; ?>>
 				<?php if ( ! empty( $data['metin'] ) ) : ?>
-					<p class="hero__aciklama"><?php echo nl2br( esc_html( $data['metin'] ) ); ?></p>
+					<div class="sr-prose hero__aciklama"><?php echo wp_kses_post( $data['metin'] ); ?></div>
 				<?php endif; ?>
 				<?php if ( ! empty( $data['buton_metni'] ) && ! empty( $data['buton_url'] ) ) : ?>
 					<a class="sr-btn sr-btn--primary mt-7" href="<?php echo esc_url( $data['buton_url'] ); ?>"<?php echo mimar2_gorusme_attr( $data['buton_url'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>><?php echo esc_html( $data['buton_metni'] ); ?> <?php echo mimar2_ok(); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>

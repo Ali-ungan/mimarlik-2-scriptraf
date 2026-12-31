@@ -21,8 +21,8 @@
         {
           "name": "alinti",
           "label": "Alıntı",
-          "type": "textarea",
-          "rows": 4,
+          "type": "wysiwyg",
+          "toolbar": "basic",
           "required": true
         },
         {

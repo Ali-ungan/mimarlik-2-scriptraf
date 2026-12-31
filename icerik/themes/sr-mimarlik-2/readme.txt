@@ -3,7 +3,7 @@ Contributors: scriptraf
 Requires at least: 6.2
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,12 @@ Chromium, WebKit (Safari) ve Gecko (Firefox) motorlarında.
   fotoğraflar Unsplash Lisansı ile yalnız demoda kullanılır, yeniden dağıtılmaz.
 
 == Değişiklikler ==
+
+= 1.0.1 =
+* Okunan her yazı alanı (sayfa girişi, süreç ve SSS metinleri, görüşme çağrısı, müşteri görüşü, footer tanıtımı) artık editörle yazılır: kalın, bağlantı, madde listesi ve ana metinlerde tablo eklenebilir; sitede tasarım bozulmadan görünür. Mevcut metinler olduğu gibi kalır.
+* Kategori, etiket ve proje türü açıklamaları da editörle yazılır.
+* Geniş tablo telefonda kendi içinde kayar, sayfayı yana taşırmaz.
+* Diller › Sabit metinler listesinde yalnız ziyaretçinin gördüğü metinler var; panel kılavuzu ve panel etiketleri listeden çıktı.
 
 = 1.0.0 =
 * Hero kubbesi sade: üstteki ışık noktaları kaldırıldı.

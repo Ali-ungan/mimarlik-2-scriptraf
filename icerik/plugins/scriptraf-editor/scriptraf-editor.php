@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ScriptRaf Metin Editörü
  * Description:       Yazı alanlarına başlık, renk, yazı boyutu, hizalama ve tablo düğmeleri ekler. Düğmeleri Ayarlar › Metin editörü ekranından seçebilirsiniz.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            ScriptRaf
@@ -233,4 +233,42 @@ function sre_screen() {
 		}
 	}
 	echo '<p class="submit"><button class="button button-primary">' . esc_html__( 'Kaydet', 'scriptraf-editor' ) . '</button> <button class="button" name="sre_reset" value="1">' . esc_html__( 'Varsayılana dön', 'scriptraf-editor' ) . '</button></p></form></div>';
+}
+
+/*
+ * Terim açıklaması (kategori, etiket, temanın taksonomileri): düz kutu yerine aynı metin editörü.
+ * Açıklama arşiv sayfasında başlığın altında görünür; tema onu .sr-prose ile biçimlendirir.
+ * Yalnız düzenleme ekranında; "Yeni ekle" formu hızlı ekleme içindir, düz kalır.
+ */
+// Çekirdek terim açıklamasını yorum kadar dar süzer (paragraf, liste, tablo silinir). Editörle yazıldığı için
+// yazı içeriğinin kuralı uygulanır: biçim kalır, betik ve tehlikeli öznitelik yine silinir. İkisi de eğik çizgili veri alır.
+remove_filter( 'pre_term_description', 'wp_filter_kses' );
+add_filter( 'pre_term_description', 'wp_filter_post_kses' );
+
+add_action(
+	'admin_init',
+	function () {
+		foreach ( get_taxonomies( array( 'show_ui' => true ) ) as $taxonomy ) {
+			add_action( "{$taxonomy}_edit_form_fields", 'sre_term_editor', 1 );
+		}
+	}
+);
+
+/**
+ * Çekirdeğin açıklama satırını editörlü satırla değiştirir.
+ *
+ * @param WP_Term $term Düzenlenen terim.
+ */
+function sre_term_editor( $term ) {
+	$raw = get_term( $term->term_id, $term->taxonomy ); // Ekrana gelen terim kaçışlı ("edit"); editöre ham metin.
+	?>
+	<tr class="form-field sre-term-description">
+		<th scope="row"><label for="sre_term_description"><?php esc_html_e( 'Açıklama', 'scriptraf-editor' ); ?></label></th>
+		<td>
+			<?php wp_editor( $raw instanceof WP_Term ? $raw->description : '', 'sre_term_description', array( 'textarea_name' => 'description', 'textarea_rows' => 8 ) ); ?>
+			<p class="description"><?php esc_html_e( 'Bu sayfanın başlığının altında görünür. Boş bırakılabilir.', 'scriptraf-editor' ); ?></p>
+		</td>
+	</tr>
+	<script>document.querySelector( '.term-description-wrap' )?.remove();</script>
+	<?php
 }

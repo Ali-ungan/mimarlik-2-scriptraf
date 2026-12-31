@@ -448,8 +448,9 @@
 		font-weight: 400;
 	}
 
+	/* Bağlantı bulunduğu metnin rengini izler: koyu bölümde ve soluk metinde de okunur. */
 	.sr-prose a {
-		color: var(--sr-color-text);
+		color: inherit;
 		text-decoration: underline;
 		text-decoration-color: var(--sr-color-primary);
 	}
@@ -506,6 +507,64 @@
 		margin-top: 0.6rem;
 		color: var(--sr-color-muted);
 		font-size: 0.875rem;
+	}
+
+	/* Prose her yazı alanında kullanılır (sayfa başı, çağrı, SSS, footer…): kendi boşluğu kutunun dışına taşmaz,
+	   ızgara/flex hücresinde daralabilir. */
+	.sr-prose {
+		min-width: 0;
+	}
+
+	.sr-prose > :first-child {
+		margin-top: 0;
+	}
+
+	.sr-prose hr {
+		border: 0;
+		border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+	}
+
+	/* Geniş tablo telefonda kendi içinde kayar, sayfayı taşırmaz. Çizgiler zemini izler: koyu bölümde de görünür.
+	   contain: tablonun en küçük genişliği içinde durduğu ızgara/flex hücresini büyütmez. */
+	.sr-prose table {
+		display: block;
+		max-width: 100%;
+		overflow-x: auto;
+		border-collapse: collapse;
+		contain: inline-size;
+	}
+
+	.sr-prose :is(th, td) {
+		min-width: 7rem;
+		padding: 0.6em 0.9em;
+		border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+		text-align: left;
+		vertical-align: top;
+	}
+
+	.sr-prose th {
+		font-weight: 500;
+	}
+
+	/* Ortalanmış bölüm: madde ve tablo da ortaya gelir. */
+	.sr-prose--orta {
+		margin-inline: auto;
+		text-align: center;
+	}
+
+	.sr-prose--orta :is(ul, ol) {
+		padding-left: 0;
+		list-style-position: inside;
+	}
+
+	.sr-prose--orta table {
+		contain: none;
+		width: fit-content;
+		margin-inline: auto;
+	}
+
+	.sr-prose--orta :is(th, td) {
+		text-align: center;
 	}
 
 	.sr-hdr-action {
@@ -680,6 +739,12 @@
 		justify-content: space-between;
 		gap: 1.25rem 3rem;
 		margin-bottom: clamp(2rem, 4vw, 3.25rem);
+	}
+
+	/* Açıklama kutusu içeriğine göre daralmaz (tablo kendi içinde kayar); genişliği max-w-sm ile sınırlı. */
+	.bolum-basi > .sr-prose {
+		flex: 1 1 auto;
+		min-width: 0;
 	}
 
 	/* Niş: yuvarlak köşeli görsel çerçevesi. */
@@ -1639,6 +1704,15 @@
 		gap: 2rem;
 	}
 
+	/* Alıntı editörden paragraf olarak gelir; tırnaklar ilk ve son paragrafa eklenir. */
+	.gorusler__alinti blockquote > :first-child::before {
+		content: "“";
+	}
+
+	.gorusler__alinti blockquote > :last-child::after {
+		content: "”";
+	}
+
 	.gorusler__alinti blockquote {
 		max-width: 52rem;
 		font-size: clamp(1.625rem, 3.4vw, 3rem);
@@ -1787,7 +1861,7 @@
 		overflow: hidden;
 	}
 
-	.soru__cevap p {
+	.soru__cevap .sr-prose {
 		max-width: 64ch;
 		padding: 0 1.5rem 1.4rem;
 		color: var(--sr-color-muted);

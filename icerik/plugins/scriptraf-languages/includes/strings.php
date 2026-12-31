@@ -85,6 +85,7 @@ unset( $srl_option );
 
 /**
  * Çevrilecek metinlerin geçtiği dosyalar: temanın şablonları + eklentilerin bildirdiği ön yüz dosyaları.
+ * Panel kılavuzu (kilavuz/) ziyaretçiye görünmez; listeye girmez.
  *
  * @return string[]
  */
@@ -94,7 +95,7 @@ function srl_string_files() {
 		$tree = new RecursiveIteratorIterator(
 			new RecursiveCallbackFilterIterator(
 				new RecursiveDirectoryIterator( $dir, FilesystemIterator::SKIP_DOTS ),
-				fn( $f ) => ! in_array( $f->getFilename(), array( 'node_modules', 'vendor', 'languages', 'license', 'license.php', 'compat.php', 'setup-incomplete.php' ), true )
+				fn( $f ) => ! in_array( $f->getFilename(), array( 'node_modules', 'vendor', 'languages', 'license', 'license.php', 'compat.php', 'setup-incomplete.php', 'kilavuz' ), true )
 			)
 		);
 		foreach ( $tree as $file ) {

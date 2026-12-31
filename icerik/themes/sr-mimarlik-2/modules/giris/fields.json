@@ -23,7 +23,6 @@
       "name": "metin",
       "label": "Metin",
       "type": "wysiwyg",
-      "toolbar": "basic",
       "width": 66
     },
     {

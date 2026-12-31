@@ -13,8 +13,7 @@
     {
       "name": "aciklama",
       "label": "Giriş",
-      "type": "textarea",
-      "rows": 3
+      "type": "wysiwyg"
     },
     {
       "name": "gorsel",

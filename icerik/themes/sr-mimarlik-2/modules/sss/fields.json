@@ -24,8 +24,7 @@
         {
           "name": "cevap",
           "label": "Cevap",
-          "type": "textarea",
-          "rows": 3
+          "type": "wysiwyg"
         }
       ]
     },

@@ -28,7 +28,7 @@ $one_cikan   = ! is_paged() && ! is_search();
 				<?php endif; ?>
 			</div>
 			<?php if ( $aciklama ) : ?>
-				<div class="giris-metni soluk lg:col-span-5"><?php echo wp_kses_post( wpautop( $aciklama ) ); ?></div>
+				<div class="sr-prose giris-metni soluk lg:col-span-5"><?php echo wp_kses_post( wpautop( $aciklama ) ); ?></div>
 			<?php endif; ?>
 		</div>
 		<div class="blog-arac">

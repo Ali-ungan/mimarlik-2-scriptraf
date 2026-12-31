@@ -24,8 +24,8 @@
     {
       "name": "metin",
       "label": "Kısa metin",
-      "type": "textarea",
-      "rows": 2
+      "type": "wysiwyg",
+      "toolbar": "basic"
     },
     {
       "name": "buton_metni",

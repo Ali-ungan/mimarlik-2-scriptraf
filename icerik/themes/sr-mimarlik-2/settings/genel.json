@@ -43,8 +43,8 @@
     {
       "name": "footer_aciklama",
       "label": "Footer açıklaması",
-      "type": "textarea",
-      "rows": 3,
+      "type": "wysiwyg",
+      "toolbar": "basic",
       "instructions": "Footer'da logonun altında görünen kısa tanıtım."
     },
     {

@@ -18,7 +18,7 @@ $gorsel = $data['gorsel'] ?? null;
 		<div class="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
 			<h1 class="baslik-dev lg:col-span-8"><?php echo esc_html( $baslik ); ?></h1>
 			<?php if ( ! empty( $data['aciklama'] ) ) : ?>
-				<p class="giris-metni soluk lg:col-span-4"><?php echo nl2br( esc_html( $data['aciklama'] ) ); ?></p>
+				<div class="sr-prose giris-metni soluk lg:col-span-4"><?php echo wp_kses_post( $data['aciklama'] ); ?></div>
 			<?php endif; ?>
 		</div>
 	</div>

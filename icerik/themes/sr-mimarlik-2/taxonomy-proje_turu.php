@@ -15,7 +15,7 @@ $terim = get_queried_object();
 		<div class="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
 			<h1 class="baslik-dev lg:col-span-8"><?php single_term_title(); ?></h1>
 			<?php if ( term_description() ) : ?>
-				<div class="giris-metni soluk lg:col-span-4"><?php echo wp_kses_post( term_description() ); ?></div>
+				<div class="sr-prose giris-metni soluk lg:col-span-4"><?php echo wp_kses_post( term_description() ); ?></div>
 			<?php endif; ?>
 		</div>
 	</div>

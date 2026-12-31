@@ -26,7 +26,7 @@ if ( ! $sorular ) {
 						<?php echo esc_html( $soru['soru'] ); ?>
 						<span class="soru__isaret" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg></span>
 					</summary>
-					<div class="soru__cevap"><p><?php echo nl2br( esc_html( $soru['cevap'] ) ); ?></p></div>
+					<div class="soru__cevap"><div class="sr-prose"><?php echo wp_kses_post( $soru['cevap'] ); ?></div></div>
 				</details>
 			<?php endforeach; ?>
 		</div>

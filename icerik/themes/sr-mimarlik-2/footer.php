@@ -43,7 +43,7 @@ $form        = mimar2_gorusme_formu();
 			<div class="sm:col-span-2 lg:col-span-5">
 				<?php mimar2_logo( 'acik' ); ?>
 				<?php if ( $aciklama ) : ?>
-					<p class="soluk mt-5 max-w-sm text-[0.9375rem]"><?php echo nl2br( esc_html( $aciklama ) ); ?></p>
+					<div class="sr-prose soluk mt-5 max-w-sm text-[0.9375rem]"><?php echo wp_kses_post( $aciklama ); ?></div>
 				<?php endif; ?>
 			</div>
 

@@ -24,8 +24,7 @@
     {
       "name": "icerik",
       "label": "Metin",
-      "type": "wysiwyg",
-      "toolbar": "basic"
+      "type": "wysiwyg"
     },
     {
       "name": "maddeler",

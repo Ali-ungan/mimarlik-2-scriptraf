@@ -27,7 +27,7 @@ $telefon = sr_option( 'telefon' );
 				<div>
 					<h2 class="baslik-1 max-w-[18ch]"><?php echo esc_html( $baslik ); ?></h2>
 					<?php if ( ! empty( $data['metin'] ) ) : ?>
-						<p class="mt-5 max-w-lg text-[rgb(242_237_229/0.82)]"><?php echo nl2br( esc_html( $data['metin'] ) ); ?></p>
+						<div class="sr-prose mt-5 max-w-lg text-base text-[rgb(242_237_229/0.82)]"><?php echo wp_kses_post( $data['metin'] ); ?></div>
 					<?php endif; ?>
 				</div>
 				<div class="flex flex-wrap gap-3">

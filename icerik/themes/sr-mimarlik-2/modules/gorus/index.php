@@ -26,7 +26,7 @@ $tek    = 1 === count( $gorusler );
 			<div class="gorusler__sahne">
 				<?php foreach ( $gorusler as $i => $gorus ) : ?>
 					<figure class="gorusler__alinti<?php echo 0 === $i ? ' is-etkin' : ''; ?>" id="<?php echo esc_attr( $kimlik . '-' . $i ); ?>"<?php echo $tek ? '' : ' role="tabpanel" aria-labelledby="' . esc_attr( $kimlik . '-k' . $i ) . '"'; ?>>
-						<blockquote class="baslik-2 font-extralight"><p>“<?php echo nl2br( esc_html( $gorus['alinti'] ) ); ?>”</p></blockquote>
+						<blockquote class="sr-prose baslik-2 font-extralight"><?php echo wp_kses_post( $gorus['alinti'] ); ?></blockquote>
 						<?php if ( ! empty( $gorus['kisi'] ) ) : ?>
 							<figcaption class="soluk mt-6 text-[0.9375rem]"><?php echo esc_html( implode( ' · ', array_filter( array( $gorus['kisi'], $gorus['unvan'] ?? '' ) ) ) ); ?></figcaption>
 						<?php endif; ?>

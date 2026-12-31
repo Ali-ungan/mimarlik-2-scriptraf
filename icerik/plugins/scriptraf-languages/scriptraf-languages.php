@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ScriptRaf Diller
  * Description:       Sitenize başka diller eklemenizi sağlar; her sayfanın her dilde ayrı içeriği olur.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            ScriptRaf
